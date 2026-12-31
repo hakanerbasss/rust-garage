@@ -877,7 +877,7 @@ function lambaKare(){const yanik=sinyal&&performance.now()%800<420,sol=yanik&&si
  if(im===lambaSon)return false;lambaSon=im;
  lambaM.far.forEach(m=>m.emissiveIntensity=farM?(farM===2?2.4:1.4):0);lambaM.krom.forEach(m=>m.emissiveIntensity=farM?farM*.7:.12);lambaM.stop.forEach(m=>m.emissiveIntensity=S.aku==='yok'?0:farM?1.3:.25);
  lambaM.sol.forEach(m=>m.emissiveIntensity=sol?2.2:.08);lambaM.sag.forEach(m=>m.emissiveIntensity=sag?2.2:.08);
- if(huzme){huzme.intensity=[0,260,900][farM];huzme.distance=farM===2?110:55;huzme.angle=farM===2?.38:.55;huzme.target.position.y=farM===2?350:-100}return true}
+ if(huzme){huzme.intensity=[0,260,900][farM]*(1+14*geceN);huzme.distance*=1+.6*geceN;huzme.distance=farM===2?110:55;huzme.angle=farM===2?.38:.55;huzme.target.position.y=farM===2?350:-100}return true}
 // açılır parçalar: userData.ac etiketli meshler menteşe grubuna taşınır
 const ackP={kaput:0,kapi:0,bagaj:0,sunroof:0};let silecek=false,acListe=null,acKok=null,silT=0;
 const etiket=(g,ac,fn)=>{const n=g.children.length;fn();for(const c of g.children.slice(n))c.userData.ac=ac};
@@ -1381,6 +1381,7 @@ function menuCiz(){const m=document.getElementById('menu');if(!m)return;m.textCo
  const tb=el(kutu2,'button','mbuyuk ikinci','🔄  '+L('Tekrar başla'));tb.type='button';tb.style.marginTop='0';tb.onclick=()=>{kapat();testGit(tema)};
  el(kutu2,'h4','',L('Sürüş modu'));let s=el(kutu2,'div','miki');kart2(s,'🟢','Basit','İki ok ve fren',surum==='basit',()=>surumSec('basit'));kart2(s,'🏁','Uzman','Gaz sende',surum==='uzman',()=>surumSec('uzman'));
  el(kutu2,'h4','',L('Pist'));s=el(kutu2,'div','miki');for(const[k,v]of Object.entries(TEMA))if(v.yol)kart2(s,TEMA_SIMGE[k]||'🛣️',v.ad,'',tema===k,()=>{kapat();pist=k;try{localStorage.setItem('teker-pist',k)}catch{}testGit(k)},v.zemin);
+ el(kutu2,'h4','','Hava');s=el(kutu2,'div','miki uc');for(const[kk,sm,ad5]of[['gunduz','☀️','Gündüz'],['gece','🌙','Gece'],['oto','🌗','Gün döngüsü']])kart2(s,sm,ad5,'',gece===kk,()=>geceSec(kk));
  el(kutu2,'h4','',L('Yardımcılar'));s=el(kutu2,'div','miki');kart2(s,'🤖','Otopilot','',otoPilot,pilotSec);if(surum==='uzman')kart2(s,'⏩','Otomatik gaz','',otoGaz,otoGazSec);
  kart2(s,'📱','Tableti eğerek sür','',egim,()=>{egim=!egim;dirAci=0;if(egim)setTimeout(()=>{if(egim&&!sensorVar){egim=false;menuCiz();el(document.querySelector('#menu .mk'),'p','',L('Bu sayfa eğme sensörünü okuyamıyor; uygulama sürümünde çalışacak.'))}},1500)});
  kart2(s,sesAcik?'🔊':'🔇','Ses','',sesAcik,()=>document.getElementById('ses').click());
@@ -1541,6 +1542,15 @@ function padTest(){let k=document.getElementById('padtest');if(k){k.remove();ret
 // uygulama (APK) kol olaylarını kendisi iletir; varsa o kullanılır
 let apkKol=null;window.__kol=(tus,eksen,ad)=>{const ilk=!apkKol;apkKol={id:ad||'Kol (uygulama)',connected:true,mapping:'standard',axes:eksen,buttons:tus.map(v=>({value:v,pressed:v>.5}))};if(ilk)bildir('Kumanda hazır')};
 const kollar=()=>apkKol?[apkKol]:[...(navigator.getGamepads?.()||[])].filter(Boolean);
+// gece modu: gündüz, gece ya da yavaşça dönen gün-gece
+let gece=localStorage.getItem('teker-gece')||'gunduz',geceT=0,geceN=0,geceUygulanan=-1,geceBaz=null,pilotFar=false;
+function geceSec(v){gece=v;geceT=v==='oto'?45:0;try{localStorage.setItem('teker-gece',v)}catch{}geceUygulanan=-1;dirty=3}
+function geceKare(dt,yol){if(gece==='oto'&&yol)geceT=(geceT+dt)%160;const hedef=!yol?0:gece==='gece'?1:gece==='oto'?Math.max(0,Math.min(1,geceT<80?(geceT-60)/20:(160-geceT)/20)):0;geceN=hedef;
+ if(otoPilot&&yol&&S.far!=='yok'&&S.aku!=='yok'&&S.kap!=='yok'){if(geceN>.45&&!farM){farM=1;pilotFar=true;lambaSon='';lambaYaz()}else if(geceN<.3&&pilotFar&&farM){farM=0;pilotFar=false;lambaSon='';lambaYaz()}}
+ if(Math.abs(geceN-geceUygulanan)<.01&&!(geceUygulanan>0&&geceN===0))return false;
+ if(geceUygulanan<=0){if(geceN===0){geceUygulanan=0;return false}geceBaz={k:key.intensity,r:rimL.intensity,sis:scene.fog?.color.clone(),zemin:document.getElementById('stage').style.background}}
+ const n=geceUygulanan=geceN,b=geceBaz;R.toneMappingExposure=1.05*(1-.66*n);key.intensity=b.k*(1-.75*n);rimL.intensity=b.r*(1-.6*n);if(scene.fog&&b.sis)scene.fog.color.copy(b.sis).lerp(new THREE.Color('#070b16'),n);
+ document.getElementById('stage').style.background=n?`linear-gradient(rgba(3,6,18,${.92*n}),rgba(3,6,18,${.88*n})), ${b.zemin}`:b.zemin;lambaSon='';return true}
 function padKare(dt){const g=kollar().find(x=>x.connected&&x.buttons.length>=4);if(!g||!document.body.dataset.yol){if(padJoy){joy=0;padJoy=false}if(padPedal){pedal=0;padPedal=false}if(padDeb){debr=false;padDeb=false}padEski=[];return false}
  const olu=v=>Math.abs(v||0)<.14?0:v,deger=i=>g.buttons[i]?.value||0,basti=i=>g.buttons[i]?.pressed&&!padEski[i];let degisti=false;
  const x=olu(g.axes[0])||(g.buttons[15]?.pressed?1:0)-(g.buttons[14]?.pressed?1:0)||olu(g.axes[6]);if(x){joy=x;padJoy=true}else if(padJoy){joy=0;padJoy=false}
@@ -1577,6 +1587,7 @@ function surusKare(dt){if(mode!=='showroom')return false;let degisti=padKare(dt)
  if(yol){AYAR=surusAyar();if(!(padElle&&padVar)||otoPilot){bos=false;otoVites(5)}if(otoPilot&&bekle){pilot();if(surus.hiz>300)gaz=-1;else{gaz=0;surus.hiz=0}}else if(otoPilot){pilot();gaz=pedal||Math.min(1,Math.min(engelOnde()?3000:1e9,pilotHiz/.0036)/(VITES[vites-1]*AYAR.hizx))}else{if(pedal<0&&sabitHiz!=null){sabitHiz=null;sabitYaz()}gaz=pedal||(sabitHiz!=null?Math.min(1,sabitHiz/(VITES[vites-1]*AYAR.hizx)):surum==='basit'||otoGaz?1:0);if(!egim||joy){if(joy){dirAci+=(-joy*.48-dirAci)*Math.min(1,dt*AYAR.dir*.6)}else{const h=-yan*.46,don2=yan&&Math.abs(h)>Math.abs(dirAci)&&h*dirAci>=0,hiz2=don2?(AYAR.dir>8?.75:.55)*AYAR.kre:1.8;dirAci+=Math.max(-hiz2*dt,Math.min(hiz2*dt,h-dirAci))}}}sureKare(dt);if(((debr||bos)&&gaz>0)||elF)gaz=0;if(bitti){gaz=surus.hiz>500?-1:0}yolHissi(dt);driftKare(dt);savur(dt);hayvanKare(dt);suspansiyonKare(dt);yakitYaz();degisti=true}
  if(S.aku==='yok'&&(farM||sinyal||silecek)){farM=0;sinyal=0;silecek=false;lambaSon='';lambaYaz()}
  if(dumanKare(Math.min(dt,.1)))degisti=true;
+ if(geceKare(Math.min(dt,.1),!!yol))degisti=true;
  if(lambaKare())degisti=true;if(efektKare(dt))degisti=true;if(parcaKare(dt))degisti=true;
  if(yol){const tavan=VITES[vites-1]*AYAR.hizx,g2=tersV&&gaz>0?-gaz:gaz,hedef=g2>0?tavan*g2:g2<0?5500*g2:0,once=surus.yon;let ivme=gaz?IVME[vites-1]:2600;if(gaz>0&&vites>1&&surus.hiz<VITES[vites-2]*.55)ivme*=.35;if(gaz>0)ivme*=(.75+.25*AYAR.tutus)*AYAR.agir*AYAR.guc;if(Math.abs(hedef)<Math.abs(surus.hiz))ivme=gaz<0&&surus.hiz>0?28000*AYAR.fren*AYAR.tutus*(Math.abs(drift)>.1?.6:1):4000;
   if(elF)ivme=21000*AYAR.fren;
@@ -2001,7 +2012,7 @@ function langUI(){ustBilgi();tdonUI();document.documentElement.lang=lang;documen
 let taslak=null;
 let odak=null;
 function temaUygula(){const s=mode==='showroom';if(!s){key.position.set(4,6,7);isikModu=false;ayrik=false;ctl.enabled=true}R.setPixelRatio(Math.min(devicePixelRatio,KALITE[kalite].pr));size();
- const yol=s&&!!TEMA[tema].yol;scene.fog=yol?new THREE.Fog(TEMA[tema].sis,220,900):null;if(!yol){ctl.minDistance=CTL0.min;ctl.maxDistance=CTL0.max;ctl.enablePan=CTL0.pan;ctl.maxPolarAngle=CTL0.pol;KAMUZ.value=0}if(mode==='parca')ctl.maxDistance=300;document.getElementById('stage').dataset.yol=yol?1:'';document.getElementById('stage').dataset.show=s?1:'';gaz=0;document.getElementById('stage').style.background=s?TEMA[tema].zemin:'';key.intensity=s?(TEMA[tema].isik||1):1.6;rimL.intensity=s?.9:1.5;dirty=3}
+ geceUygulanan=-1;geceN=0;R.toneMappingExposure=1.05;const yol=s&&!!TEMA[tema].yol;scene.fog=yol?new THREE.Fog(TEMA[tema].sis,220,900):null;if(!yol){ctl.minDistance=CTL0.min;ctl.maxDistance=CTL0.max;ctl.enablePan=CTL0.pan;ctl.maxPolarAngle=CTL0.pol;KAMUZ.value=0}if(mode==='parca')ctl.maxDistance=300;document.getElementById('stage').dataset.yol=yol?1:'';document.getElementById('stage').dataset.show=s?1:'';gaz=0;document.getElementById('stage').style.background=s?TEMA[tema].zemin:'';key.intensity=s?(TEMA[tema].isik||1):1.6;rimL.intensity=s?.9:1.5;dirty=3}
 function ayarUI(){const k=document.createElement('div');k.className='kart';const el=(t2,c,m)=>{const e=document.createElement(t2);if(c)e.className=c;if(m!==undefined)e.textContent=m;k.append(e);return e};
  el('h3','',L('Ayarlar'));el('small','',L('Dil'));const dl=el('div','diller');
  for(const[kod,ad2]of Object.entries(DILLER)){const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',lang===kod);b.innerHTML=`<i>${BAYRAK[kod]}</i>`;b.append(ad2);b.onclick=()=>{const s=document.getElementById('lang');s.value=kod;s.onchange({target:s})};dl.append(b)}
