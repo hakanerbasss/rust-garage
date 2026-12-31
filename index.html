@@ -495,7 +495,7 @@ Rainy road|Regenstraße|Carretera lluviosa|Estrada chuvosa|Дождливая д
 Desert|Wüste|Desierto|Deserto|Пустыня|صحراء|Gurun|沙漠
 Amazon|Amazonas|Amazonas|Amazônia|Амазония|الأمازون|Amazon|亚马逊
 Service it|Warten|Reparar|Fazer manutenção|Обслужить|صيانة|Servis|保养`.split('\n')){const a=r.split('|');CEVIRI[a[0]]=a}
-Object.assign(EN,{"🏁 Teste çık": "🏁 Test drive", "TEST SÜRÜŞÜ": "TEST DRIVE", "Showroom'a dön": "Back to showroom", "Karlı orman": "Snowy forest", "Yağmurlu yol": "Rainy road", "Çöl": "Desert", "Amazon": "Amazon", "Bakım yap": "Service it"});
+Object.assign(EN,{"🏁 Teste çık": "🏁 Test drive", "TEST SÜRÜŞÜ": "TEST DRIVE", "Showroom'a dön": "Back to showroom", "Karlı orman": "Snowy forest", "Yağmurlu yol": "Rainy road", "Çöl": "Desert", "Karlı dağ yolu": "Snowy mountain road", "Yağmurlu asfalt": "Rainy asphalt", "Çöl yolu": "Desert road", "Amazon": "Amazon", "Bakım yap": "Service it"});
 for(const r of `Tilt to steer|Durch Neigen lenken|Inclinar para girar|Inclinar para virar|Руль наклоном|التوجيه بالإمالة|Miringkan untuk setir|倾斜转向
 Slide left side to steer. Touch right side for gas; slide down to reverse.|Links wischen: lenken. Rechts tippen: Gas; runterziehen: rückwärts.|Desliza a la izquierda para girar. Toca a la derecha para acelerar; baja para retroceder.|Deslize à esquerda para virar. Toque à direita para acelerar; para baixo, ré.|Слева ведите — руль. Справа коснитесь — газ; вниз — назад.|اسحب يساراً للتوجيه. المس يميناً للوقود واسحب للأسفل للرجوع.|Geser kiri untuk setir. Sentuh kanan untuk gas; geser turun untuk mundur.|左侧滑动转向；右侧触摸加油，下滑倒车。`.split('\n')){const a=r.split('|');CEVIRI[a[0]]=a}
 Object.assign(EN,{"Tableti eğerek sür": "Tilt to steer", "Solda parmağını kaydır: direksiyon. Sağda dokun: gaz; aşağı kaydır: geri.": "Slide left side to steer. Touch right side for gas; slide down to reverse."});
@@ -904,7 +904,7 @@ const kpEnine=(fn,n=13)=>Array.from({length:n},(_,j)=>fn(j/(n-1)*2-1));
 const kpArasi=(g,a,b,m,n=16)=>kpYuzey(g,[a,b].map(f=>Array.from({length:n+1},(_,i)=>f(i/n))),m);
 let haleDoku=null;
 function hale(g,x,y,z,s){haleDoku??=tuval(64,64,c=>{const r=c.createRadialGradient(32,32,2,32,32,31);r.addColorStop(0,'#fff6d0');r.addColorStop(.3,'#ffab20cc');r.addColorStop(1,'#ff8a0000');c.fillStyle=r;c.fillRect(0,0,64,64)});
- const m=new THREE.SpriteMaterial({map:haleDoku,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),o=new THREE.Sprite(m);o.scale.setScalar(330);o.position.set(x,y,z);g.add(o);lambaM[s>0?'sag':'sol'].push(m)}
+ const m=new THREE.SpriteMaterial({map:haleDoku,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),o=new THREE.Sprite(m);o.raycast=()=>{};o.scale.setScalar(330);o.position.set(x,y,z);g.add(o);lambaM[s>0?'sag':'sol'].push(m)}
 function kaportaYap(g){if(S.kap==='yok')return;const say=S.kap==='saydam',{K,ust,bel,tavan}=kpOlc();
  const boyaK=new THREE.MeshPhysicalMaterial({color:BC[S.krenk][1],metalness:.35,roughness:.32,clearcoat:1,clearcoatRoughness:.06,side:THREE.DoubleSide,transparent:say,opacity:say?.28:1,depthWrite:!say});
  const siyah=new THREE.MeshStandardMaterial({color:'#141519',roughness:.6,metalness:.2,side:THREE.DoubleSide,transparent:say,opacity:say?.4:1,depthWrite:!say});
@@ -1247,7 +1247,7 @@ function hafiflet(o){if(kalite!=='dusuk')return;o.traverse(x=>{if(x.material?.cl
 
 // ---- direksiyon, sürüş ve karlı yol ----
 let dirAci=0,gaz=0,surus={x:0,z:0,hiz:0,yon:0,tur:0},araba=null,simitNesne=null,onTekerler=[],tumTekerler=[];
-const YOL_P=188496,YOL_G=4200,DALGA=k=>x=>x*TAU/YOL_P*k,yolZ=x=>tema==='amazon'?2400*Math.sin(x/38000+1.7*Math.sin(x/100000))+1500*Math.sin(x/22000+1.3)*Math.max(0,Math.sin(x/150000+.6))+3000*Math.sin(x/250000+.5)-2255:5200*Math.sin(DALGA(2)(x))**3;
+const YOL_P=188496;let YOL_G=4200;const DALGA=k=>x=>x*TAU/YOL_P*k,TEMAYOL={kar:x=>2800*Math.cos(DALGA(5)(x))+800*Math.cos(DALGA(13)(x)),yagmur:x=>4200*Math.cos(DALGA(3)(x))+900*Math.cos(DALGA(11)(x)),col:x=>6000*Math.sin(DALGA(1)(x))**5+900*Math.sin(DALGA(17)(x))*Math.max(0,Math.sin(DALGA(3)(x)))},yolZ=x=>tema==='amazon'?2400*Math.sin(x/38000+1.7*Math.sin(x/100000))+1500*Math.sin(x/22000+1.3)*Math.max(0,Math.sin(x/150000+.6))+3000*Math.sin(x/250000+.5)-2255:TEMAYOL[tema]?.(x)??0;
 // ağaç, kaktüs, kaya modelleri: bir kez kurulur, yol boyunca çoğaltılır (her parça kendi rengiyle)
 function bitki(tur){let r=13;const rnd=()=>(r=(r*16807)%2147483647)/2147483647,P=[],parca=(g,renk)=>{const q=g.index?g.toNonIndexed():g;q.deleteAttribute('uv');const n=q.attributes.position.count,c=new Float32Array(n*3),k=new THREE.Color(renk);for(let i=0;i<n;i++){const f=.8+rnd()*.35;c[i*3]=k.r*f;c[i*3+1]=k.g*f;c[i*3+2]=k.b*f}q.setAttribute('color',new THREE.BufferAttribute(c,3));P.push(q)},
   boz=(g,m)=>{const p=g.attributes.position,h=new Map();for(let i=0;i<p.count;i++){const a=[p.getX(i),p.getY(i),p.getZ(i)],k=a.map(v=>v.toFixed(3)).join();let s=h.get(k);if(!s){s=1+(rnd()-.5)*m;h.set(k,s)}p.setXYZ(i,a[0]*s,a[1]*s,a[2]*s)}g.computeVertexNormals();return g},
@@ -1329,7 +1329,7 @@ function sureKare(dt){if(!SONSUZ()||bitti||bekle){sureGoster();return}if(otoPilo
 // başlangıç ve bitiş kapıları
 function kapiKur(g){const dama=tuval(256,64,x=>{for(let i=0;i<16;i++)for(let j=0;j<4;j++){x.fillStyle=(i+j)&1?'#111':'#f5f5f5';x.fillRect(i*16,j*16,16,16)}}),dm=new THREE.MeshLambertMaterial({map:dama,emissive:'#ffffff',emissiveMap:dama,emissiveIntensity:.5}),direk=new THREE.CylinderGeometry(90,90,6200,10),dk=new THREE.MeshLambertMaterial({color:'#d8261f'});
  for(const x of[4000,PARKUR]){onuAcik(dm);onuAcik(dk);const k=new THREE.Group();k.position.set(x,0,yolZ(x));for(const s of[-1,1]){const d=mesh(direk,dk,k);d.position.set(0,3100,s*(YOL_G+250))}const t2=mesh(new THREE.BoxGeometry(120,700,(YOL_G+250)*2),dm,k);t2.position.y=6000;const c=mesh(new THREE.PlaneGeometry(500,YOL_G*2),new THREE.MeshBasicMaterial({map:dama,transparent:true,opacity:.75,depthWrite:false}),k);c.rotation.x=-Math.PI/2;c.position.y=10;k.traverse(o=>o.raycast=()=>{});g.add(k)}}
-function yolKur(don){const g=new THREE.Group();don.add(g);const tm=TEMA[tema];tasKur();KAYDIR=[];sonDilim=null;ENGEL.clear();efektKur(g);parcaKur(g);HAYVAN=null;if(tm.orman)hayvanKur(g);km=0;litre=0;
+function yolKur(don){const g=new THREE.Group();don.add(g);const tm=TEMA[tema];YOL_G=tm.en||4200;tasKur();KAYDIR=[];sonDilim=null;ENGEL.clear();efektKur(g);parcaKur(g);HAYVAN=null;if(tm.orman)hayvanKur(g);km=0;litre=0;
  daglar=null;if(!tm.orman){daglar=new THREE.Group();g.add(daglar);let r=23;const rnd=()=>(r=(r*16807)%2147483647)/2147483647,alt=new THREE.Color(tm.dag[0]),ust=new THREE.Color(tm.dag[1]),mat=new THREE.MeshBasicMaterial({vertexColors:true,fog:false});
   for(let i=0;i<26;i++){const q=i/26*TAU,h=4500+rnd()*7500,geo=new THREE.ConeGeometry(6000+rnd()*7000,h,14,5),P=geo.attributes.position,C=[];
    for(let k=0;k<P.count;k++){const y=P.getY(k),u=(y+h/2)/h;if(u<.98){const a=Math.atan2(P.getZ(k),P.getX(k)),f=1+Math.sin(a*5+i)*.16+Math.sin(a*11+y*.002)*.09;P.setX(k,P.getX(k)*f);P.setZ(k,P.getZ(k)*f)}const c=alt.clone().lerp(ust,Math.max(0,(u-.45)*1.8));C.push(c.r,c.g,c.b)}
@@ -1339,7 +1339,7 @@ function yolKur(don){const g=new THREE.Group();don.add(g);const tm=TEMA[tema];ta
  const doku=tuval(512,512,(x,rnd)=>{x.fillStyle=tm.yolu;x.fillRect(0,0,512,512);
   const leke=(n,r0,r1,renk,a,y0=0,dy=512)=>{for(let i=0;i<n;i++){x.fillStyle=Array.isArray(renk)?renk[i%renk.length]:renk;x.globalAlpha=a*(.4+rnd()*.6);const px=rnd()*512,py=y0+rnd()*dy,r=r0+rnd()*(r1-r0);x.beginPath();x.ellipse(px,py,r*1.8,r,0,0,TAU);x.fill()}};
   leke(90,14,46,['#000000','#ffffff',tm.iz],.09);for(const v of[140,372]){leke(260,6,18,tm.iz,.22,v-44,88);leke(120,2,7,'#000000',.14,v-26,52)}
-  leke(3800,.4,1.3,['#d9bd96','#4a2f1c','#b08a62'],.42);leke(90,1.2,3,['#9c8a74','#6d6052'],.7);
+  leke(3800,.4,1.3,tm.leke||['#d9bd96','#4a2f1c','#b08a62'],.42);leke(90,1.2,3,tm.leke||['#9c8a74','#6d6052'],.7);if(tema==='col'){x.globalAlpha=.16;x.strokeStyle='#5f4a2c';x.lineWidth=3;for(let i=0;i<34;i++){const px=i*16;x.beginPath();x.moveTo(px,0);x.bezierCurveTo(px+14,150,px-14,330,px,512);x.stroke()}}
   if(tm.cizgili){x.globalAlpha=.85;x.fillStyle='#e8e6da';x.fillRect(0,12,512,10);x.fillRect(0,490,512,10);x.fillStyle='#e7c13a';x.fillRect(60,250,260,12)}});
  doku.wrapS=doku.wrapT=THREE.RepeatWrapping;doku.anisotropy=8;
  const X0=-YOL_P*.5,X1=YOL_P*1.5,N=900,serit=(z0,z1,y,mat)=>{const P=[],U=[],I=[];for(let i=0;i<=N;i++){const x=X0+(X1-X0)*i/N,z=yolZ(x);P.push(x,y,z+z0,x,y,z+z1);U.push(x/(YOL_G*2),0,x/(YOL_G*2),1)}
@@ -1351,8 +1351,10 @@ function yolKur(don){const g=new THREE.Group();don.add(g);const tm=TEMA[tema];ta
   for(const s of[-1,1])serit(s*YOL_G-650,s*YOL_G+650,5,em)}
  if(tm.orman){const su=tuval(256,256,(x,rnd)=>{x.fillStyle='#5d5638';x.fillRect(0,0,256,256);for(let i=0;i<420;i++){x.strokeStyle=rnd()>.5?'#cfe0d0':'#2d2a1a';x.globalAlpha=.1+rnd()*.18;x.lineWidth=1+rnd()*2;const px=rnd()*256,py=rnd()*256;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+14,py+(rnd()-.5)*6,px+28+rnd()*30,py);x.stroke()}});su.wrapS=su.wrapT=THREE.RepeatWrapping;
   serit(YOL_G+9500,YOL_G+24000,3,new THREE.MeshStandardMaterial({map:su,roughness:.16,metalness:.35}));serit(YOL_G+8600,YOL_G+9700,4,new THREE.MeshStandardMaterial({color:'#8d7450',roughness:1}))}
+ if(!tm.orman){const kesit=(dz,dy,mat,s)=>{const P=[],I=[],n=dz.length;for(let i=0;i<=N;i++){const x=X0+(X1-X0)*i/N,z=yolZ(x),dal=tema==='yagmur'?1:.75+.35*Math.abs(Math.sin(i*.37)*Math.sin(i*.11+s));for(let j=0;j<n;j++)P.push(x,dy[j]*dal,z+s*(YOL_G+dz[j]))}for(let i=0;i<N;i++)for(let j=0;j<n-1;j++){const a=i*n+j;I.push(a,a+n,a+1,a+1,a+n,a+n+1)}const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(P,3));q.setIndex(I);q.computeVertexNormals();mat.side=THREE.DoubleSide;mesh(q,mat,g).frustumCulled=false};
+  for(const s of[-1,1]){if(tema==='kar')kesit([250,520,900,1350,1800],[0,420,560,330,0],new THREE.MeshStandardMaterial({color:'#f2f6fc',roughness:.85}),s);else if(tema==='col')kesit([300,800,1400,2200],[0,260,300,0],new THREE.MeshStandardMaterial({color:'#dcb97c',roughness:1}),s);else if(tema==='yagmur'){kesit([330,330],[430,720],new THREE.MeshStandardMaterial({color:'#aeb6c0',metalness:.85,roughness:.35}),s);kesit([330,330],[540,600],new THREE.MeshStandardMaterial({color:'#5b626c',metalness:.8,roughness:.4}),s)}}}
  // kasisler
- if(!tm.orman){const kd=tuval(128,32,x=>{for(let i=0;i<8;i++){x.fillStyle=i%2?'#4a2f1b':'#63411f';x.fillRect(i*16,0,16,32);x.fillStyle='#2c1b0e';x.fillRect(i*16+5,0,2,32)}}),geo=new THREE.CylinderGeometry(1,1,1,18,1,false,-Math.PI/2,Math.PI);geo.rotateX(-Math.PI/2);
+ if(!tm.orman){const kd=tuval(128,32,x=>{for(let i=0;i<8;i++){x.fillStyle=(tema==='yagmur'?['#17181b','#f2c21b']:tema==='kar'?['#c3cedb','#eef3fa']:tema==='col'?['#b8935a','#d8ba7c']:['#4a2f1b','#63411f'])[i%2?0:1];x.fillRect(i*16,0,16,32);x.fillStyle=tema==='kar'?'#aab6c8':tema==='col'?'#a47f49':'#2c1b0e';x.fillRect(i*16+5,0,2,32)}}),geo=new THREE.CylinderGeometry(1,1,1,18,1,false,-Math.PI/2,Math.PI);geo.rotateX(-Math.PI/2);
   const n=Math.ceil((X1-X0)/KASIS_ARA)+1,km=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({map:kd,roughness:.7}),n),m=new THREE.Object3D();kd.wrapS=kd.wrapT=THREE.RepeatWrapping;kd.rotation=Math.PI/2;kd.center.set(.5,.5);
   for(let i=0;i<n;i++){const x=(i-6+.6)*KASIS_ARA;m.position.set(x,0,yolZ(x));m.scale.set(KASIS_U*.8,KASIS_Y,YOL_G*2);m.updateMatrix();km.setMatrixAt(i,m.matrix)}km.frustumCulled=false;g.add(km)}
  {const n=Math.floor((X1-X0)/3500)*2,dk=new THREE.InstancedMesh(new THREE.CylinderGeometry(38,38,620,8),new THREE.MeshBasicMaterial(),n),m=new THREE.Object3D(),r1=new THREE.Color('#e0362c'),r2=new THREE.Color('#f4f4f4');
@@ -1852,12 +1854,12 @@ function isikYerlestir(){if(!isikNesne)return;const{s,k}=isikNesne,p=new THREE.V
 
 const TEMA={
  salon:{ad:'Salon',zemin:'',pist:['#1c2029',.28],spot:3.6},
- kar:{ad:'Karlı orman',yol:true,zemin:'linear-gradient(#6f839f,#aab8ca 45%,#c3cedb)',sis:'#aab8ca',adet:1700,hiz:850,cizgi:0,boy:.42,renk:'#ffffff',ortu:true,ses:{tip:'bandpass',f:520,q:.9,gen:.22},
-  toz:'#dfe6ee',dag:['#8d9db4','#eef3fa'],yer:'#e3e9f2',yolu:'#8593a8',iz:'#54617a',kenar:'#e9eef6',agac:['cam'],kacta:300,isik:1.7,yakin:2600},
- yagmur:{ad:'Yağmurlu yol',yol:true,zemin:'linear-gradient(#2c3947,#56667a 45%,#46525c)',sis:'#56667a',adet:900,hiz:4200,cizgi:120,renk:'#bcd6ee',damla:true,ses:{tip:'highpass',f:1400,q:.4,gen:.09},
-  toz:'#6b5a44',dag:['#3c4a55','#56646f'],yer:'#3f4a37',yolu:'#2b2f36',iz:'#1c1f25',kenar:'#6b6e64',cizgili:true,islak:true,agac:['genis','cam'],kacta:240,isik:1,yakin:2600},
- col:{ad:'Çöl',yol:true,zemin:'linear-gradient(#5f9fd8,#d9c9a0 48%,#c9a86a)',sis:'#d9c9a0',ses:{tip:'bandpass',f:300,q:.7,gen:.16},
-  toz:'#c9a86a',dag:['#b98d5a','#d9b98a'],yer:'#d8ba7c',yolu:'#8f7146',iz:'#5f4a2c',kenar:'#d8ba7e',agac:['kaktus','kaya','kaya'],kacta:110,isik:2.4,yakin:1900},
+ kar:{ad:'Karlı dağ yolu',yol:true,en:3500,leke:['#ffffff','#cfd8e4','#aab6c8'],zemin:'linear-gradient(#6f839f,#aab8ca 45%,#c3cedb)',sis:'#aab8ca',adet:1700,hiz:850,cizgi:0,boy:.42,renk:'#ffffff',ortu:true,ses:{tip:'bandpass',f:520,q:.9,gen:.22},
+  toz:'#dfe6ee',dag:['#8d9db4','#eef3fa'],yer:'#e3e9f2',yolu:'#8593a8',iz:'#54617a',kenar:'#e9eef6',agac:['cam'],kacta:520,isik:1.7,yakin:2600},
+ yagmur:{ad:'Yağmurlu asfalt',yol:true,en:4400,leke:['#4a4f58','#1a1d22','#6b707a'],zemin:'linear-gradient(#2c3947,#56667a 45%,#46525c)',sis:'#56667a',adet:900,hiz:4200,cizgi:120,renk:'#bcd6ee',damla:true,ses:{tip:'highpass',f:1400,q:.4,gen:.09},
+  toz:'#6b5a44',dag:['#3c4a55','#56646f'],yer:'#3f4a37',yolu:'#2b2f36',iz:'#1c1f25',kenar:'#6b6e64',cizgili:true,islak:true,agac:['genis','cam'],kacta:430,isik:1,yakin:2600},
+ col:{ad:'Çöl yolu',yol:true,en:5600,leke:['#c9a56a','#7a5c34','#e3c78f'],zemin:'linear-gradient(#5f9fd8,#d9c9a0 48%,#c9a86a)',sis:'#d9c9a0',ses:{tip:'bandpass',f:300,q:.7,gen:.16},
+  toz:'#c9a86a',dag:['#b98d5a','#d9b98a'],yer:'#d8ba7c',yolu:'#8f7146',iz:'#5f4a2c',kenar:'#d8ba7e',agac:['kaktus','kaya','kaya'],kacta:190,isik:2.4,yakin:1900},
  amazon:{ad:'Amazon',yol:true,orman:true,zemin:'linear-gradient(#6f97ad,#b7c9b4 45%,#2f4a30)',sis:'#a9bda8',kus:true,ses:{tip:'bandpass',f:4200,q:6,gen:.05},
   toz:'#7a5a3c',dag:['#35523f','#5d7a62'],yer:'#34501f',yolu:'#8a5a38',iz:'#5e3b23',kenar:'#4a5a24',agac:['genis','dev','genis','palmiye','cali','ot','ot'],kacta:640,isik:1.9,yakin:1500}};
 let tema='salon',pist=localStorage.getItem('teker-pist');if(!TEMA[pist]?.yol||!localStorage.getItem('teker-amazon')){pist='amazon';try{localStorage.setItem('teker-amazon','1')}catch{}}
