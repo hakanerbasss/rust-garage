@@ -1678,26 +1678,62 @@ function trafikKur(g){const std=(c,r=.5,mt=.2)=>new THREE.MeshStandardMaterial({
   kutu=(a,w,h,d,m,x,y,z=0)=>{const o=mesh(new THREE.BoxGeometry(w,h,d),m,a);o.position.set(x,y,z);return o},
   teker=(a,x,z)=>{for(const[ge,m]of[[tg,lastik],[jg,jant],[gg,plastik]]){const w=mesh(ge,m,a);w.position.set(x,345,z)}},
   RENK=['#d9dde2','#1e4f9c','#a3161b','#15171b','#8d949d','#1d6b48','#c9801b'];
+ const krom=std('#dfe3e8',.28,.65),koyu=std('#24262b',.8,.15),turuncu=new THREE.MeshBasicMaterial({color:'#ffb020'}),
+  sil=(a,r,L,m,x,y,z,yatay)=>{const o=mesh(new THREE.CylinderGeometry(r,r,L,14),m,a);o.position.set(x,y,z);if(yatay)o.rotation.z=Math.PI/2;return o},
+  cift=(a,x)=>{teker(a,x,-880);teker(a,x,880)};
+ // çekici + dorse. abd: uzun burunlu, yataklı kabin, çift dik egzoz; değilse düz burunlu Avrupa kabini
+ function tirYap(a,abd,boya){
+  const T=abd?850:1150; // dorsenin ön ucu
+  kutu(a,T+3300,2250,2100,kasa,(T-3300)/2,2330);for(let k=0;k<8;k++)kutu(a,30,2200,2130,plaka,-3000+k*((T+2750)/8),2330);
+  kutu(a,T+3320,110,2130,boya,(T-3300)/2,1400);kutu(a,6100,240,900,koyu,0,760);kutu(a,2400,90,2000,koyu,-2050,1120);
+  for(const x of[-2650,-1880])cift(a,x);
+  for(const s of[-1,1]){kutu(a,1900,300,60,koyu,-300,820,s*1000);kutu(a,40,520,520,koyu,-3120,560,s*780);kutu(a,40,140,360,stop,-3325,1240,s*720);kutu(a,40,90,160,turuncu,-3325,1240,s*460);kutu(a,80,420,110,koyu,-3290,880,s*800)}
+  kutu(a,90,180,2050,koyu,-3280,700);kutu(a,40,150,520,plaka,-3330,700);
+  if(!abd){ // Avrupa
+   profil([[1500,620],[3120,620],[3210,900],[3200,1900],[3080,2950,2760,3150],[1500,3180]],2080,90,boya,a);
+   profil([[1560,3180],[2700,3180],[2200,3450,1560,3500]],1900,60,boya,a);
+   kutu(a,50,850,1860,cam2,3190,2360);kutu(a,110,170,2080,koyu,3200,2880);
+   for(const s of[-1,1]){kutu(a,760,720,30,cam2,2540,2360,s*1135);kutu(a,30,1700,24,koyu,2060,1750,s*1138);kutu(a,190,60,40,koyu,2230,1780,s*1150);
+     kutu(a,120,640,190,koyu,3150,2200,s*1330);kutu(a,80,50,300,koyu,3120,2500,s*1190);
+     kutu(a,60,200,380,koyu,3215,860,s*760);kutu(a,50,120,260,far,3240,860,s*760);
+     sil(a,300,900,krom,900,780,s*760,true);for(const x of[600,1200])sil(a,312,60,koyu,x,780,s*760,true);}
+   cift(a,2550);cift(a,300);
+   kutu(a,60,700,1300,koyu,3215,1380);for(let k=0;k<4;k++)kutu(a,40,50,1220,plastik,3250,1140+k*160);
+   kutu(a,200,300,2120,boya,3110,560);kutu(a,40,90,1100,koyu,3225,560);kutu(a,30,130,520,plaka,3250,420);
+  }else{ // ABD burunlu
+   profil([[2250,700],[3130,700],[3130,1750],[3000,1900,2250,1980]],1300,80,boya,a);
+   profil([[1650,700],[2300,700],[2300,2750],[2050,2850],[1650,2850]],1960,90,boya,a);
+   profil([[950,700],[1660,700],[1660,3250],[1350,3550,950,3500]],2060,110,boya,a);
+   kutu(a,50,600,1740,cam2,2352,2400);kutu(a,52,620,50,krom,2356,2400);kutu(a,120,80,1900,krom,2350,2760);
+   for(let k=0;k<5;k++)kutu(a,60,60,90,turuncu,2300,2900,-640+k*320);
+   kutu(a,60,1150,900,krom,3190,1250);for(let k=0;k<9;k++)kutu(a,70,1050,24,koyu,3205,1250,-360+k*90);
+   for(const s of[-1,1]){kutu(a,520,560,30,cam2,1960,2370,s*1068);kutu(a,26,1500,22,koyu,1660,1700,s*1070);kutu(a,360,240,30,cam2,1240,2700,s*1165);
+     const c=mesh(new THREE.TorusGeometry(470,120,6,14,Math.PI),boya,a);c.position.set(2720,345,s*880);c.scale.z=1.5;
+     kutu(a,90,190,380,krom,3140,1120,s*830);kutu(a,40,130,280,far,3195,1120,s*830);
+     sil(a,95,3100,krom,1720,2350,s*1120);sil(a,130,1200,krom,1720,2000,s*1120);sil(a,170,700,krom,2350,1500,s*800);
+     kutu(a,90,700,150,krom,2380,2250,s*1330);kutu(a,50,50,360,krom,2380,2500,s*1170);
+     sil(a,340,1100,krom,1350,760,s*820,true);kutu(a,700,60,300,krom,2100,640,s*940)}
+   cift(a,2720);cift(a,300);cift(a,1000);kutu(a,250,380,2150,krom,3220,620);kutu(a,30,130,520,plaka,3360,620);
+  }}
  // [alt gövde, camlı kabin, tavan]
  const TIP={sedan:[[[-2150,420],[2180,420],[2230,620,2200,780],[1500,930,880,960],[-1300,990],[-2080,960],[-2200,800,-2150,420]],[[-1300,950],[-800,1380,-520,1420],[320,1430],[640,1370,1060,950]],[[-780,1380],[-500,1440],[300,1450],[560,1390],[300,1400],[-500,1390]]],
    hatch:[[[-1880,420],[1950,420],[2000,640,1940,790],[1350,940,800,970],[-1900,1010],[-1980,700,-1880,420]],[[-1860,970],[-1650,1450,-1250,1500],[150,1500],[520,1430,960,960]],[[-1600,1450],[-1240,1520],[150,1520],[430,1460],[150,1470],[-1240,1470]]],
    suv:[[[-2150,460],[2200,460],[2240,760,2180,960],[1450,1110,1000,1130],[-2180,1170],[-2240,800,-2150,460]],[[-2150,1130],[-2050,1760,-1750,1790],[350,1790],[700,1700,1130,1120]],[[-2000,1740],[-1720,1820],[350,1820],[620,1740],[350,1750],[-1720,1750]]]};
- const SIRA=['sedan','kamyon','suv','hatch','sedan'];
+ const SIRA=['sedan','kamyon','suv','hatch','sedan','kamyon'];
  const x1on=tip=>TIP[tip][0][1][0],sinyalR=new THREE.MeshBasicMaterial({color:'#ffb020'}),parlak=new THREE.MeshBasicMaterial({color:'#fff2c0',transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
  enBas=enPuan;puan=0;gecis=0;seri=0;serVz=0;geriSay=3.2;devamSay=0;durakladi=false;kazaT=0;kazaDon=0;kazaOldu=false;kazaGeri=0;turSure=0;kalan=60;bitisBaslik='BÜYÜK KAZA';ekCan=S.ozel==='polis'||S.ozel==='tir'?1:0;turO={km:0,gecis:0,yakin:0,kazanc:0,enHiz:0,yazildi:false,bitti:false};yakinN=0;hizliT=0;karsiT=0;karsiVar=false;TRAFIK=SIRA.map((tip,i)=>{const a=new THREE.Group(),kamyon=tip==='kamyon',boya=std(RENK[i%RENK.length],.18,.5);boya.envMapIntensity=1.7;g.add(a);{const s=golgeYap(kamyon?7400:5200,kamyon?3000:2400);s.position.set(-150,14,90);a.add(s)}
-  if(kamyon){kutu(a,4400,2150,2080,kasa,-850,1780);for(let k=0;k<9;k++)kutu(a,40,2080,2100,plaka,-2800+k*490,1780);
-   profil([[1500,560],[3150,560],[3180,1300],[3150,1900,2900,2250],[2700,2420,2400,2420],[1500,2420]],2050,120,boya,a);kutu(a,60,700,1750,cam2,3190,1800);kutu(a,1000,600,2120,cam2,2380,1830);kutu(a,6100,260,1500,plastik,0,560);
-   for(const x of[-2300,-1500,2350])for(const s of[-1,1])teker(a,x,s*900);kutu(a,90,200,2100,plastik,-3080,650);for(const s of[-1,1]){kutu(a,40,150,330,stop,-3130,650,s*760);kutu(a,40,200,320,far,3195,900,s*700)}kutu(a,40,150,520,plaka,-3135,650)}
+  const abd=kamyon&&i>4;
+  if(kamyon){tirYap(a,abd,std(abd?'#b3141c':'#d8161c',.2,.4))}
   else{const[alt,cm,tv]=TIP[tip],x0=alt[0][0],x1=alt[1][0],yb=tip==='suv'?980:800;profil(alt,1760,130,boya,a);profil(cm,1560,90,cam2,a);profil(tv,1600,60,boya,a);
    for(const s of[-1,1]){kutu(a,90,480,30,boya,-330,yb+390,s*790);kutu(a,170,150,240,boya,800,yb+260,s*960);for(const x of[x0+760,x1-760]){teker(a,x,s*800);const y=mesh(new THREE.TorusGeometry(405,55,8,20,Math.PI),plastik,a);y.position.set(x,345,s*895)}
      kutu(a,60,150,420,stop,x0-75,yb-80,s*600);kutu(a,60,120,400,far,x1+60,yb-150,s*590)}
    kutu(a,140,230,1760,plastik,x0-40,480);kutu(a,140,230,1760,plastik,x1+40,480);kutu(a,30,130,520,plaka,x0-105,yb-190);kutu(a,30,130,700,plastik,x1+95,yb-170)}
-  {const on=kamyon?3190:x1on(tip),yb2=kamyon?1900:tip==='suv'?980:800,hy=kamyon?900:yb2-150,gz=kamyon?760:590;
-   for(const s of[-1,1]){kutu(a,50,230,460,plastik,on+55,hy,s*gz);kutu(a,40,150,360,far,on+92,hy,s*gz);const h=mesh(new THREE.CircleGeometry(330,18),parlak,a);h.position.set(on+120,hy,s*gz);h.rotation.y=Math.PI/2;kutu(a,40,90,120,sinyalR,on+90,hy,s*(gz+270));
+  {const on=kamyon?3190:x1on(tip),yok=kamyon,yb2=kamyon?1900:tip==='suv'?980:800,hy=kamyon?900:yb2-150,gz=kamyon?760:590;
+   if(!yok){for(const s of[-1,1]){kutu(a,50,230,460,plastik,on+55,hy,s*gz);kutu(a,40,150,360,far,on+92,hy,s*gz);const h=mesh(new THREE.CircleGeometry(330,18),parlak,a);h.position.set(on+120,hy,s*gz);h.rotation.y=Math.PI/2;kutu(a,40,90,120,sinyalR,on+90,hy,s*(gz+270));
      kutu(a,150,kamyon?420:170,kamyon?190:230,boya,kamyon?3000:800,kamyon?2000:yb2+260,s*(kamyon?1180:960))}
    kutu(a,60,kamyon?520:270,kamyon?1150:640,plastik,on+55,hy-(kamyon?40:0));for(let k=0;k<(kamyon?5:3);k++)kutu(a,20,28,kamyon?1060:580,jant,on+95,hy-(kamyon?220:80)+k*(kamyon?105:75));
    kutu(a,30,140,520,plaka,on+110,kamyon?560:420);kutu(a,30,90,120,jant,on+100,hy+(kamyon?330:190));
-   if(kamyon){kutu(a,60,90,1900,plastik,3205,1480);kutu(a,62,640,50,plastik,3205,1800);for(const s of[-1,1]){const sil=mesh(new THREE.BoxGeometry(30,520,40),plastik,a);sil.position.set(3240,1660,s*420);sil.rotation.x=.6}}}
+   }}
   birlestirMat(a);const yan={};for(const s of[-1,1]){const gr=new THREE.Group();a.add(gr);const al=TIP[tip]?.[0];for(const[x,y]of kamyon?[[-3180,900],[3240,900]]:[[al[0][0]-140,tip==='suv'?900:720],[al[1][0]+140,tip==='suv'?830:650]]){const o=mesh(new THREE.BoxGeometry(90,190,260),sinyalR,gr);o.position.set(x,y,s*800)}gr.visible=false;yan[s<0?'sl':'sr']=gr}const serit=[2,0,3,1,2,3,0][i],karsi=!!TEMA[tema].cift&&serit<2;a.rotation.y=karsi?Math.PI:0;return{a,...yan,kamyon,karsi,x:16000+i*12500,z:SERIT[serit],hz:SERIT[serit],v:TRAFIK_HIZ,boy:kamyon?3150:2200,gecildi:false,kornaT:0}})}
 let kazaT=0,kazaDon=0,kazaYon=1,yakinN=0,hizliT=0,kazaOldu=false,karsiT=0,karsiVar=false,enBas=0;
 // büyük çarpışmada tur biter: araba savrulur, sonra kazanç dökümü çıkar
