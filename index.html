@@ -262,6 +262,11 @@ body:not([data-joy='1']) #app #stage #surus #solb::before,body:not([data-joy='1'
 #yagmur::after{transform:scale(1.5);animation-duration:.6s;opacity:.35}
 @keyframes yagis{from{background-position:0 0}to{background-position:-45px 220px}}
 body:not([data-joy='1']) #app #stage #surus #solb .ikw,body:not([data-joy='1']) #app #stage #surus #sagb .ikw{display:none!important}
+#yancevir{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0c0e13f5;color:#fff;text-align:center;padding:24px}
+#yancevir i{display:block;width:54px;height:96px;border:5px solid #ff8a1f;border-radius:12px;animation:cevir 1.8s ease-in-out infinite}
+@keyframes cevir{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+#yancevir b{font-size:22px;font-style:italic}#yancevir button{min-width:220px;min-height:52px;border:0;border-radius:14px;background:#ff7a1a;color:#111;font-weight:900;font-size:17px}#yancevir button.ikinci{background:#2c3446;color:#fff;min-height:40px;font-size:14px;font-weight:700}
+@media(orientation:portrait) and (pointer:coarse){body:not([data-dik='1']) #yancevir{display:flex}}
 </style>
 </head>
 <body><div id="splash"><style>
@@ -2050,7 +2055,7 @@ const KATEGORI={yuruyen:{ad:'Yürüyen aksam',parca:['teker','fren','suspansiyon
 let para=+localStorage.getItem('teker-para')||0; // yarış ödülleri gelince artacak
 let ayarlar=false;
 function testGit(ad2){tema=ad2;{const e=document.getElementById('sayac');if(e)e.style.display='none'}if(otur)oturAyarla(false);tersV=false;odak=null;ayrik=false;isikModu=false;ctl.enabled=true;donuyor=!TEMA[ad2].yol;tekerDon=false;aci=0;gaz=0;dirAci=0;vites=1;otoPilot=false;pedal=joy=yan=0;elF=debr=false;bos=padVar=false;padRozet();document.getElementById('elfr')?.setAttribute('aria-pressed',false);document.body.dataset.oto='';try{localStorage.setItem('teker-durum',durum.toFixed(1))}catch{}
- const yol=!!TEMA[ad2].yol,b=document.body.dataset;if(yol){kamG=+(localStorage.getItem('teker-kam')??5);setTimeout(()=>{if(TEMA[tema].yol){oturAyarla(kamG===5);if(kamG!==5)kamKur();kamAd();farM=S.far==='var'&&S.kap!=='yok'?farM:0;sinyal=0;lambaYaz();ackP.kaput=ackP.kapi=ackP.bagaj=0;{const e=document.getElementById('lradyo');if(e)e.style.display=S.radyo==='var'?'':'none'}{const e=document.getElementById('lsil');if(e){e.style.display=S.kap==='yok'||S.silecek==='yok'?'none':'';if(hava?.sicrama)silecek=true;e.setAttribute('aria-pressed',silecek)}}acUI();let o=false;try{o=localStorage.getItem('teker-oto')==='1'}catch{}bekleSec(false);otoPilot=o;ctl.enabled=o?kamG!==5:ctl.enabled;document.body.dataset.oto=o?1:'';sabitHiz=null;sabitYaz();dirty=3}},0)}if(yol&&!b.yol){document.documentElement.requestFullscreen?.().catch(()=>{})}else if(!yol&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});b.yol=yol?1:'';if(!yol){b.menu='';egim=false}
+ const yol=!!TEMA[ad2].yol,b=document.body.dataset;if(yol){kamG=+(localStorage.getItem('teker-kam')??5);setTimeout(()=>{if(TEMA[tema].yol){oturAyarla(kamG===5);if(kamG!==5)kamKur();kamAd();farM=S.far==='var'&&S.kap!=='yok'?farM:0;sinyal=0;lambaYaz();ackP.kaput=ackP.kapi=ackP.bagaj=0;{const e=document.getElementById('lradyo');if(e)e.style.display=S.radyo==='var'?'':'none'}{const e=document.getElementById('lsil');if(e){e.style.display=S.kap==='yok'||S.silecek==='yok'?'none':'';if(hava?.sicrama)silecek=true;e.setAttribute('aria-pressed',silecek)}}acUI();let o=false;try{o=localStorage.getItem('teker-oto')==='1'}catch{}bekleSec(false);otoPilot=o;ctl.enabled=o?kamG!==5:ctl.enabled;document.body.dataset.oto=o?1:'';sabitHiz=null;sabitYaz();dirty=3}},0)}if(yol&&!b.yol){document.documentElement.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})}else if(!yol&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});b.yol=yol?1:'';if(!yol){b.menu='';egim=false}
  build();temaUygula();spinUI();tdonUI();showroomUI();view();vitesUI();if(yol){kamKur();kamAd();ipucuGoster()}}
 let durum=+localStorage.getItem('teker-durum')||100; // test sürüşünde yıpranır, bakımla düzelir
 // hurda görünümü: pas lekeli, mat yüzey; yükseltilen parça parlak kalır
@@ -2469,6 +2474,11 @@ document.getElementById('elfr').onclick=()=>{elF=!elF;document.getElementById('e
 {const b=document.getElementById('ses'),goster=()=>{b.textContent=sesAcik?'🔊':'🔇';b.setAttribute('aria-pressed',!sesAcik)};b.onclick=()=>{sesAcik=!sesAcik;localStorage.setItem('teker-ses',sesAcik?'1':'0');if(sesAcik){sesKur();AC?.resume()}else AC?.suspend();goster()};goster()}
 document.getElementById('ayarlar').onclick=()=>{if(mode!=='showroom')setMode('showroom');ayarlar=!ayarlar;if(kart)kartKapat();showroomUI();optsEl.scrollTop=0};
 window.__ses=()=>[AC?.state,typeof frenSesi];window.__ok=true;window.claude?.hot?.snapshot(()=>S);window.__pick=(k,v)=>{S[k]=v;build();ui()};window.__mode=setMode;window.__tab=id=>{tab=[...TABS,...FTABS,...STABS].find(t=>t.id===id);if(mode==='fren'){if(id==='fbal')acik=1;openUI();build()}ui();view(tab.view);cam.position.copy(goal.p);ctl.target.copy(goal.t);goal=null};
+</script>
+<div id="yancevir"><i></i><b>Telefonu yan çevir</b><span>Oyun yatay oynanır</span><button type="button" id="yatayac">Tam ekran yatay aç</button><button type="button" class="ikinci" id="dikoyna">Dik devam et</button></div>
+<script>
+document.getElementById('yatayac').onclick=async()=>{try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch{const s=document.querySelector('#yancevir span');s.textContent='Buradan döndürülemiyor: telefonda otomatik döndürmeyi açıp yan çevir'}};
+document.getElementById('dikoyna').onclick=()=>{document.body.dataset.dik='1'};
 </script>
 </body>
 </html>
