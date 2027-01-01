@@ -373,6 +373,9 @@ body[data-cihaz=tablet] #kmsure span{font-size:30px}
 #gal .renk{position:relative;overflow:visible;margin-bottom:17px}#gal .renk small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;background:#0b0d12e0;border-radius:6px;padding:1px 5px;color:#ffd21f;font:900 10px system-ui;text-shadow:none}
 #gal .jant small{white-space:nowrap;color:#ffd21f;font-size:10px}
 #gpen figure{background:#b9b3a6!important}#gpen figure svg{max-height:52px}
+#gal .gbar{width:min(300px,42vw)!important;padding:3px 10px 4px!important;background:#0b0d1290!important}#gal .gbar h3{font-size:13px!important}#gal .gbar .gc{display:grid!important;grid-template-columns:62px 1fr 24px!important;gap:6px;align-items:center;justify-content:stretch!important;font:900 9px system-ui}#gal .gbar .gc u{position:relative;display:block;height:6px;border-radius:3px;background:#ffffff24;overflow:visible}#gal .gbar .gc u i{display:block;height:100%;border-radius:3px}#gal .gbar .gc u s{position:absolute;top:-2px;width:2px;height:10px;background:#fff}
+#gal .yuk{width:auto!important;min-width:96px;padding:3px 10px!important;border:1px solid #ffffff33!important}#gal .yuk b{font-size:11px!important;letter-spacing:0!important}#gal .yuk span{margin:3px 0!important;gap:2px!important}#gal .yuk u{height:5px!important;border-radius:2px}#gal .yuk small{display:block!important;font-size:11px!important}#gal .yuk.az small{color:#8b93a6}
+#gal .gkilit span{font-size:34px!important}#gal .gkilit button{font-size:14px!important;padding:5px 18px!important}#gal .gkilit small{font-size:12px!important}
 </style>
 </head>
 <body><div id="splash"><style>
@@ -1867,12 +1870,10 @@ function yerPanel(){document.getElementById('yered')?.remove();const yon=yerYon(
   if(!sec)return;const c=L0[sec];if(k==='gor')c.g=!c.g;else c.s=+Math.max(.6,Math.min(2,c.s+(k==='buyuk'?.1:-.1))).toFixed(2);c.degisti=true;secim(sec)}}
 // ---- galeri: arabalar, boya, jant, yükseltme, koleksiyon, görev, hediye ----
 let anaCiz=null,ekCan=0,galNo=0,galSekme='boya',galSepet={boya:null,jant:null,yuk:{}};
-const sepetBos=()=>{galSepet={boya:null,jant:null,yuk:{}}};
-function sepetTutar(g,a){let t=0;if(galSepet.boya!=null)t+=GBOYA[galSepet.boya][1];if(galSepet.jant!=null)t+=GJANT[galSepet.jant][3];for(const[k,n]of Object.entries(galSepet.yuk)){const lv=g.yuk[a.id]?.[k]||0;for(let i=1;i<=n;i++)t+=500*(lv+i)}return t}
+const sepetBos=()=>{galSepet={boya:null,jant:null}};
 // ödenmemiş seçim yalnız ekranda görünür, kaydedilmez
 function onizle(){const g=galOku(),a=ARABALAR[galNo];galYukle(a,g);if(galSepet.boya!=null)Object.assign(S,{krenk:GBOYA[galSepet.boya][0],kap:'takili'});if(galSepet.jant!=null){const j=GJANT[galSepet.jant];Object.assign(S,{stil:j[0],kol:j[1],renk:j[2]})}galKur()}
-function kadran(k,v,ek,tavan){const[renk,ad]=YRENK[k],a=(x,r=38)=>{const q=Math.PI*(1-Math.min(100,x)/100);return[50+Math.cos(q)*r,50-Math.sin(q)*r]},yay=(x0,x1,c,w)=>x1>x0?`<path d="M${a(x0)}A38 38 0 0 1 ${a(x1)}" stroke="${c}" stroke-width="${w}" fill="none"/>`:'';let cz='';for(let i=0;i<=10;i++)cz+=`<line x1="${a(i*10,46)[0]}" y1="${a(i*10,46)[1]}" x2="${a(i*10,i%5?43:41)[0]}" y2="${a(i*10,i%5?43:41)[1]}"/>`;const[nx,ny]=a(v+ek,33);
- return`<figure><svg viewBox="0 0 100 62"><g stroke="#ffffff66" stroke-width="1.5">${cz}</g>${yay(0,100,'#ffffff1f',9)}${yay(v,tavan,renk+'55',9)}${yay(0,v,renk,9)}${yay(v,v+ek,'#ffe14a',9)}<line x1="${a(tavan,31)[0]}" y1="${a(tavan,31)[1]}" x2="${a(tavan,47)[0]}" y2="${a(tavan,47)[1]}" stroke="#fff" stroke-width="3"/><line x1="50" y1="50" x2="${nx}" y2="${ny}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="${renk}" stroke="#fff" stroke-width="2"/></svg><b style="color:${renk}">${v+ek}</b><figcaption>${ad} /${Math.max(tavan,v+ek)}</figcaption></figure>`}
+
 const ARABALAR=[
  {id:'kirlangic',ust:3,ad:'Kırlangıç',guc:25,man:20,fren:20,fiyat:0},
  {id:'serce',ust:3,ad:'Serçe',guc:28,man:24,fren:22,fiyat:1500,s:{kaptip:'sedan',krenk:'mavi',spoiler:'yok',stil:'tek',kol:5,renk:'gumus',ozel:''}},
@@ -1911,16 +1912,14 @@ function galCiz(){const o=document.getElementById('gal');if(!o)return;const g=ga
  let serit='';if(var_){
   if(galSekme==='boya')serit=GBOYA.map(([c,f],i)=>{const al=!f||g.boya[a.id]?.[c];return b('boya:'+i,al?'':`<small>${pb()}${f}</small>`,`class="renk${S.krenk===c?' sec':''}" style="background:${BC[c][1]}"`)}).join('');
   else if(galSekme==='jant')serit=GJANT.map((j,i)=>{const al=!j[3]||g.jant[a.id]?.[i];return b('jant:'+i,jantSvg(j)+(al?'':`<small>${pb()}${j[3]}</small>`),`class="jant${S.stil===j[0]&&S.kol===j[1]&&S.renk===j[2]?' sec':''}"`)}).join('');
-  else serit=['guc','man','fren'].map(k=>{const[renk,ad]=YRENK[k],lv=(g.yuk[a.id]?.[k]||0),ek=galSepet.yuk[k]||0,son=lv+ek,n=Math.max(a.ust,lv);let dl='';for(let i=0;i<n;i++)dl+=`<u style="background:${i<lv?renk:i<son?'#ffe14a':'#ffffff1c'}"></u>`;
-   return b('yuk:'+k,`<b style="color:${renk}">${ad}</b><span>${dl}</span><em>${son}/${n}</em><small>${son>=a.ust?'EN ÜST':'+%5 · '+pb()+500*(son+1)}</small>`,`class="yuk${ek?' sec':''}" style="border-color:${renk}"`)}).join('')+(['guc','man','fren'].some(k=>(g.yuk[a.id]?.[k]||0)+(galSepet.yuk[k]||0)>=a.ust)?'<p class="yust">En üste ulaşınca daha üst sınıf arabaya geç</p>':'')}
- const ek=k=>var_?Math.round(a[k]*(1+.05*((g.yuk[a.id]?.[k]||0)+(galSepet.yuk[k]||0))))-galDeger(a,k,g):0,bar=k=>kadran(k,galDeger(a,k,g),ek(k),Math.round(a[k]*(1+.05*a.ust)));
- const tutar=var_?sepetTutar(g,a):a.kosul?0:a.fiyat;
+  else serit=['guc','man','fren'].map(k=>{const[renk,ad]=YRENK[k],lv=g.yuk[a.id]?.[k]||0,n=Math.max(a.ust,lv),dolu=lv>=a.ust,f=500*(lv+1);let dl='';for(let i=0;i<n;i++)dl+=`<u style="background:${i<lv?renk:'#ffffff2a'}"></u>`;
+   return b('yuk:'+k,`<b style="color:${renk}">${ad} +%5</b><span>${dl}</span><small>${dolu?'EN ÜST':pb()+f}</small>`,`class="yuk${!dolu&&para<f?' az':''}"`)}).join('')}
+ const bar=k=>{const[renk,ad]=YRENK[k],v=galDeger(a,k,g),tv=Math.max(v,Math.round(a[k]*(1+.05*a.ust)));return`<div class="gc"><span>${ad}</span><u><i style="width:${Math.min(100,v)}%;background:${renk}"></i><s style="left:${Math.min(99,tv)}%"></s></u><b>${v}</b></div>`};
  o.innerHTML=`<div class="gust"><div class="gsek">${b('sek:boya','🎨 Boya',galSekme==='boya'?'class="sec"':'')}${b('sek:jant','🛞 Jant',galSekme==='jant'?'class="sec"':'')}${b('sek:yuk','⬆ Yükselt',galSekme==='yuk'?'class="sec"':'')}${b('atolye','🔧 Atölye')}</div><div class="gserit">${serit}</div></div>
  <div class="gpara">${pb()}${para.toLocaleString('tr')}</div><div class="gsol">${b('hediye','🎁<small>Hediyeler</small>')}${b('gorev','📋<small>Görevler</small>')}${b('koleksiyon','📕<small>Koleksiyon</small>')}</div>
  ${b('once','◀','class="gok sol"')}${b('sonra','▶','class="gok sag"')}
- ${var_?'':`<div class="gkilit"><span>🔒</span>${a.kosul?`<em>Koleksiyonda ${a.kosul} arabaya ulaşınca hediye</em>`:''}</div>`}
- ${tutar?`<div class="gode"><small>${var_?'TOPLAM':'ARABA FİYATI'}</small><strong>${pb()}${tutar.toLocaleString('tr')}</strong><div>${var_?b('iptal','✕'):''}${b(var_?'ode':'al',var_?'ÖDE':'SATIN AL',para<tutar?'class="odeb" disabled':'class="odeb"')}</div></div>`:''}
- <div class="gbar"><h3>${a.ad}${a.not?`<small>${a.not}</small>`:''}</h3><div>${bar('guc')}${bar('man')}${bar('fren')}</div></div>
+ ${var_?'':`<div class="gkilit"><span>🔒</span>${a.kosul?`<em>Koleksiyonda ${a.kosul} arabaya ulaşınca hediye</em>`:b('al',`SATIN AL<small>${pb()}${a.fiyat.toLocaleString('tr')}</small>`,para<a.fiyat?'class="yetmez"':'')}</div>`}
+ <div class="gbar"><h3>${a.ad}${a.not?`<small>${a.not}</small>`:''}</h3>${bar('guc')}${bar('man')}${bar('fren')}</div>
  ${b('geri','‹','class="ggeri"')}${b('oyna','OYNA',`class="goyna"${var_?'':' disabled'}`)}`}
 function galTik(e){const dg=e.target.closest('[data-g]');if(!dg)return;const[k,v]=dg.dataset.g.split(':'),g=galOku(),a=ARABALAR[galNo];sesKur();AC?.resume();cal('vites',.6,2,0,'arayuz',.01);
  const ode=f=>{if(para<f)return false;para-=f;paraYaz();return true};
@@ -1928,11 +1927,9 @@ function galTik(e){const dg=e.target.closest('[data-g]');if(!dg)return;const[k,v
  if(k==='sek')galSekme=v;
  else if(k==='once'||k==='sonra'){galSec(galNo+(k==='once'?-1:1));return}
  else if(k==='al'){if(!ode(a.fiyat))return;g.sahip[a.id]=1;g.secili=a.id;uygula({});cal('vites',1,2.6,0,'arayuz',.01)}
- else if(k==='boya'){const[c,f]=GBOYA[v];if(f&&!g.boya[a.id]?.[c]){galSepet.boya=galSepet.boya===+v?null:+v;onizle()}else{galSepet.boya=null;uygula({krenk:c,kap:'takili'})}}
- else if(k==='jant'){const j=GJANT[v];if(j[3]&&!g.jant[a.id]?.[v]){galSepet.jant=galSepet.jant===+v?null:+v;onizle()}else{galSepet.jant=null;uygula({stil:j[0],kol:j[1],renk:j[2]})}}
- else if(k==='yuk'){const lv=g.yuk[a.id]?.[v]||0,n=(galSepet.yuk[v]||0)+1;galSepet.yuk[v]=lv+n>a.ust?0:n}
- else if(k==='iptal'){sepetBos();onizle()}
- else if(k==='ode'){if(!ode(sepetTutar(g,a)))return;const o={};if(galSepet.boya!=null){const c=GBOYA[galSepet.boya][0];(g.boya[a.id]??={})[c]=1;Object.assign(o,{krenk:c,kap:'takili'})}if(galSepet.jant!=null){const q=GJANT[galSepet.jant];(g.jant[a.id]??={})[galSepet.jant]=1;Object.assign(o,{stil:q[0],kol:q[1],renk:q[2]})}for(const[y,n]of Object.entries(galSepet.yuk))(g.yuk[a.id]??={})[y]=(g.yuk[a.id]?.[y]||0)+n;sepetBos();uygula(o);cal('vites',1,2.6,0,'arayuz',.01)}
+ else if(k==='boya'){const[c,f]=GBOYA[v];if(f&&!g.boya[a.id]?.[c]){if(!ode(f)){galSepet.boya=+v;onizle();galCiz();return}(g.boya[a.id]??={})[c]=1;cal('vites',1,2.6,0,'arayuz',.01)}galSepet.boya=null;uygula({krenk:c,kap:'takili'})}
+ else if(k==='jant'){const j=GJANT[v];if(j[3]&&!g.jant[a.id]?.[v]){if(!ode(j[3])){galSepet.jant=+v;onizle();galCiz();return}(g.jant[a.id]??={})[v]=1;cal('vites',1,2.6,0,'arayuz',.01)}galSepet.jant=null;uygula({stil:j[0],kol:j[1],renk:j[2]})}
+ else if(k==='yuk'){const lv=g.yuk[a.id]?.[v]||0;if(lv>=a.ust||!ode(500*(lv+1)))return;(g.yuk[a.id]??={})[v]=lv+1;galYaz(g);cal('vites',1,2.6,0,'arayuz',.01)}
  else if(k==='atolye'){galKapat();return}
  else if(k==='geri'){galKapat();anaCiz?.(0);return}
  else if(k==='oyna'){galKapat();anaCiz?.(1);return}
@@ -2209,8 +2206,10 @@ function trKam(dt){if(!trKamMi()){if(trAcik){trAcik=false;if(!otur){cam.fov=30;c
  const ivme=dt>0?(surus.hiz-trHiz)/dt:0;trHiz=surus.hiz;
  trD+=(Math.max(-2,Math.min(3,ivme/4500))-trD)*(1-Math.exp(-dt*2.5));trZ+=((dik?surus.z*.01*.55:0)-trZ)*(1-Math.exp(-dt*4));
  // Bakış açısı ve uzaklık ayarı aynen uygulanır (varsayılanda eski görüntü)
- const x=surus.x*.01,uz=Math.max(.5,Math.min(2.8,KAMA[0].uzak/KAMA0[0].uzak)),D0=dik?118:88,Y0=dik?104:68,p0=(dik?34:27)*Math.PI/180,R=Y0/Math.sin(p0)*uz+trD,pa=Math.max(6,Math.min(80,p0*180/Math.PI+KAMA[0].aci-KAMA0[0].aci))*Math.PI/180,on=(Y0/Math.tan(p0)-D0)*uz*Math.sin(p0)/Math.sin(pa);
- cam.position.set(x+on-R*Math.cos(pa),R*Math.sin(pa),trZ);ctl.target.set(x+on,0,trZ);cam.lookAt(ctl.target)}
+ const x=surus.x*.01,uz=Math.max(.8,Math.min(1.8,KAMA[0].uzak/KAMA0[0].uzak)),D0=dik?118:88,Y0=dik?104:68,p0=dik?34:27,
+ // araba her açıda ekranda aynı yerde kalır: kamera arabanın çevresinde döner
+ pa=Math.max(17,Math.min(52,p0+KAMA[0].aci-KAMA0[0].aci)),fark=Math.atan2(Y0,D0)*180/Math.PI-p0,L=Math.hypot(D0,Y0)*uz+trD,e=(pa+fark)*Math.PI/180,cx=x-L*Math.cos(e),cy=L*Math.sin(e);
+ cam.position.set(cx,cy,trZ);ctl.target.set(cx+cy/Math.tan(pa*Math.PI/180),0,trZ);cam.lookAt(ctl.target)}
 // hız hissi: görüş açılır, kenarda hız çizgileri, çarpınca ekran sarsılır
 function hisKare(dt){const yol=mode==='showroom'&&TEMA[tema].yol&&araba,v=yol&&!otur?Math.min(1,Math.max(0,(Math.abs(surus.hiz)-5000)/33000)):0;let d=false;
  hisZ+=((document.body.classList.contains('galeri')?.7:1-(trAcik?.1:.22)*v)-hisZ)*Math.min(1,dt*3);if(Math.abs(cam.zoom-hisZ)>.0015){cam.zoom=hisZ;cam.updateProjectionMatrix();d=true}
