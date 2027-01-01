@@ -477,6 +477,7 @@ html body #anamenu button.am-geri{min-height:0!important;height:clamp(30px,9vmin
 html body #menu .dbtn,html body #menu .mbuyuk{min-height:0!important;padding-top:1.9vmin!important;padding-bottom:1.9vmin!important;font-size:clamp(12px,3.4vmin,19px)!important;box-shadow:none!important;opacity:.9}
 html body #anamenu .apara{position:fixed;top:8px;right:10px;font:italic 900 clamp(13px,4.4vmin,22px) system-ui;color:#6ef08a;background:#0b0d1299;border-radius:20px;padding:3px 13px;pointer-events:none;z-index:3}
 @media(orientation:landscape){html body #anamenu div.ana{top:auto!important;bottom:2.5vh!important;transform:none!important;right:2vw!important;margin:0!important}}
+html body #anamenu[data-sayfa='1']{background:#1d1e22!important}
 </style>
 </head>
 <body><div id="splash"><style>
@@ -1889,14 +1890,14 @@ function trafikKare(dt){if(!TRAFIK)return false;
    // yer yoksa görünmeden bekler (üst üste ya da yan yana doğmasın)
    if(yeni>P*.465){q.bekle=true;q.a.visible=false;continue}q.bekle=false;q.a.visible=true;dx=yeni;q.z=q.hz=SERIT[Math.floor(Math.random()*4)];q.karsi=!!TEMA[tema].cift&&q.z<0;q.a.rotation.y=q.karsi?Math.PI:0;q.v=q.karsi?9000:TRAFIK_HIZ;q.gecildi=false;q.hayalet=0;q.kaza=false;q.kac=null;q.degis=null;q.sinT=0;q.fren=0}
   // araçlar arada kendi de şerit değiştirir; korna/selektörde öndeki çekilir. Hep önce sinyal, sonra hareket
-  const zor=vitrin?0:Math.min(1,turSure/150+Math.abs(surus.hiz)/90000),bos=!kazaOldu&&geriSay<=0&&!q.kac&&!q.degis&&!q.karsi&&!(q.sinT>0);
-  if(bos&&dx>12000&&dx<60000&&Math.random()<dt*(.04+.12*zor))q.kac={t:0,tur:'kendi',n:9};
+  const zor=vitrin?0:Math.max(0,Math.min(1,(km-.4)/3.6)),bos=!kazaOldu&&geriSay<=0&&!q.kac&&!q.degis&&!q.karsi&&!(q.sinT>0);
+  if(bos&&dx>12000&&dx<60000&&Math.random()<dt*(.02+.1*zor))q.kac={t:0,tur:'kendi',n:9};
   // ara sıra fren yapar (arka lambası yanar), sonra eski hızına döner
   if(!q.kaza&&!q.karsi){if(q.fren>0)q.fren-=dt;else if(!vitrin&&geriSay<=0&&dx>14000&&dx<70000&&Math.random()<dt*(.015+.09*zor))q.fren=1.2+Math.random()*1.6;const hv=TRAFIK_HIZ*(q.fren>0?.62:1);q.v+=Math.sign(hv-q.v)*Math.min(Math.abs(hv-q.v),dt*(q.fren>0?5000:2500))}
   if(q.fl)q.fl.visible=q.fren>0;if(q.gc)q.gc.visible=geceN>.5;
   // zorluk artınca bazen oyuncunun şeridine kırar: önce sinyal verir, kaçacak mesafe bırakır
-  {const yak=9000+Math.max(0,surus.hiz-q.v)*1.4;if(bos&&!q.kac&&zor>.3&&dx>yak&&dx<yak+22000&&Math.random()<dt*.3*zor){const i=SERIT.indexOf(q.hz),j=SERIT.reduce((b,z,k)=>Math.abs(z-surus.z)<Math.abs(SERIT[b]-surus.z)?k:b,0);
-    if(Math.abs(i-j)===1&&(!TEMA[tema].cift||(j<2)===(i<2))&&!TRAFIK.some(o=>o!==q&&!o.bekle&&o.hz===SERIT[j]&&Math.abs(fark(o.x)-dx)<8000)){q.sin=j>i?1:-1;q.sinT=3;q.degis={z:SERIT[j],t:1.3,tur:'sikistir'}}}}
+  {const yak=9000+Math.max(0,surus.hiz-q.v)*(2.7-1.2*zor);if(bos&&!q.kac&&zor>.3&&dx>yak&&dx<yak+22000&&Math.random()<dt*.22*zor*zor){const i=SERIT.indexOf(q.hz),j=SERIT.reduce((b,z,k)=>Math.abs(z-surus.z)<Math.abs(SERIT[b]-surus.z)?k:b,0);
+    if(Math.abs(i-j)===1&&(!TEMA[tema].cift||(j<2)===(i<2))&&!TRAFIK.some(o=>o!==q&&!o.bekle&&o.hz===SERIT[j]&&Math.abs(fark(o.x)-dx)<8000)){q.sin=j>i?1:-1;q.sinT=4.2-1.2*zor;q.degis={z:SERIT[j],t:2.5-1.2*zor,tur:'sikistir'}}}}
   const pay=Math.max(7000,(surus.hiz-q.v)*2+6000);
   if(q.degis&&(q.degis.t-=dt)<=0){if(!(Math.abs(surus.z-q.degis.z)<1500&&dx>-3000&&dx<(q.degis.tur==='kendi'?pay*.5:3000)))q.hz=q.degis.z;else q.sinT=0;q.degis=null}
   if(q.kac&&(q.kac.t-=dt)<=0){const i=SERIT.indexOf(q.hz);let ad=[i+1,i-1];if(q.kac.tur==='korna'&&Math.random()<.5)ad.reverse();const k=ad.filter(k=>k>=0&&k<4&&(!TEMA[tema].cift||(k<2)===(i<2))).find(k=>!TRAFIK.some(o=>o!==q&&!o.bekle&&o.hz===SERIT[k]&&Math.abs(fark(o.x)-dx)<7000)&&!(Math.abs(surus.z-SERIT[k])<1500&&dx<(q.kac.tur==='kendi'?pay:7000)));
@@ -1950,7 +1951,7 @@ function darKare(dt){const a=TRAFIK?.[0]?.a.parent,acik=a&&!vitrin&&!!TEMA[tema]
  const yan=dar.yan,kz=4650*yan,ic=1550*yan;
  // trafik de birleşir: önce sinyal, sonra iç şeride
  for(const q of TRAFIK){if(q.bekle||q.karsi)continue;const s=q.x-surus.x-dar.uz;if(s<-42000||s>L)continue;if(q.degis?.z===kz){q.degis=null;q.sinT=0}if(q.kac)q.kac=null;
-  if(q.hz===kz){if(s<-14000){if(!q.degis){q.sin=ic>q.hz?1:-1;q.sinT=2.4;q.degis={z:ic,t:.7,tur:'kendi'}}}else{q.hz=ic;q.degis=null}}}
+  if(q.hz===kz){if(s<-14000){if(!q.degis){q.sin=ic>q.hz?1:-1;q.sinT=2.4;q.degis={z:ic,t:.7,tur:'kendi'}}}else if(Math.abs(surus.z-ic)<1500&&q.x-surus.x>-3000&&q.x-surus.x<Math.max(9000,(surus.hiz-q.v)*2+6000))q.v=Math.min(q.v,7000);else{q.hz=ic;q.degis=null}}}
  // oyuncu taralı alana giremez: dubalara sürtünce içeri itilir, hız kaybeder
  const s=-dar.uz+1500;if(s>0&&s<L){const kenar=s<DAR_AC?6100-2950*s/DAR_AC:s>L-DAR_AC?6100-2950*(L-s)/DAR_AC:3150,lim=kenar-900;
   if(surus.z*yan>lim){surus.z=lim*yan;if(!dar.vur){dar.vur=true;surus.hiz*=.7;sarsinti=60;carpmaHissi();cal('carp2',1.1)}}else if(surus.z*yan<lim-500)dar.vur=false}}
@@ -2259,9 +2260,10 @@ function isit(){if(!TRAFIK)return;const l=[];for(const q of TRAFIK){q.sl.visible
 function anaMenuKur(){setTimeout(()=>{if(mode!=='showroom')setMode('showroom')},0);const m=document.createElement('div');m.id='anamenu';document.body.append(m);
  const d=document.createElement('button');d.id='anad';d.type='button';d.textContent='‹ ANA MENÜ';document.getElementById('stage').append(d);
  const dugme=(ust,cls,ic,is)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=ic;b.onclick=()=>{sesKur();AC?.resume();is()};ust.append(b);return b};
+ const garajaGit=()=>{m.style.display='none';document.body.classList.remove('am');requestAnimationFrame(size);if(mode!=='showroom')setMode('showroom');if(vitrin)testGit('salon');galAc()};
  const ciz=sayfa=>{if(kart)kartKapat();ayrik=false;if(mode!=='showroom'||odak){odak=null;setMode('showroom')}m.innerHTML=`<b class="apara">${pb()}${para.toLocaleString('tr')}</b><h1><span>RUST</span>GARAGE<small>MANAGER</small></h1><div></div>`;m.querySelector('.kose')?.remove();m.dataset.sayfa=sayfa||0;const k=m.lastChild;m.style.display='flex';document.body.classList.add('am');requestAnimationFrame(size);
   setTimeout(()=>{if(m.style.display!=='none')vitrinBasla()},250);
-  if(!sayfa){k.className='ana';dugme(k,'am-yaris',ikm('devam')+'OYNA',()=>ciz(1));dugme(k,'am-garaj',ikm('garaj')+'GARAJ',()=>{m.style.display='none';document.body.classList.remove('am');requestAnimationFrame(size);if(mode!=='showroom')setMode('showroom');if(vitrin)testGit('salon');galAc()});dugme(k,'am-garaj',ikm('ayar')+'AYARLAR',()=>{document.body.dataset.menu=1;menuAyar=true;digerAcik=false;menuCiz()});
+  if(!sayfa){k.className='ana';dugme(k,'am-yaris',ikm('devam')+'OYNA',garajaGit);dugme(k,'am-garaj',ikm('garaj')+'GARAJ',garajaGit);dugme(k,'am-garaj',ikm('ayar')+'AYARLAR',()=>{document.body.dataset.menu=1;menuAyar=true;digerAcik=false;menuCiz()});
    const kose=document.createElement('div');kose.className='kose';m.append(kose);const ks=(ik,ad,is)=>{const b=dugme(kose,'am-kose',ikm(ik)+'<small>'+ad+'</small>',is)};ks('hediye','Hediye',()=>galPencere('hediye'));ks('kupa','Rekorlar',()=>ciz(2));ks('cikis','Çıkış',ayril)}
   else if(sayfa===2){k.style.cssText='flex-direction:column;align-items:center';profSayfa(k);dugme(k,'am-geri','‹ Geri',()=>ciz(0))}
   else{k.className='modlar';const r=profOku().rekor,basla=(id,zm)=>{zamanModu=zm;m.style.display='none';document.body.classList.remove('am');requestAnimationFrame(size);if(mode!=='showroom')setMode('showroom');pist=id;try{localStorage.setItem('teker-pist',id)}catch{}testGit(id)};
@@ -2269,7 +2271,7 @@ function anaMenuKur(){setTimeout(()=>{if(mode!=='showroom')setMode('showroom')},
    const kutu=(ik,ad,is,c='')=>dugme(sira,'kare '+c,`<span>${MODRESIM[ik]}</span><b>${ad}</b>`,is);
    kutu('tek','TEK YÖN',()=>basla('asfalt',false));kutu('cift','ÇİFT YÖN',()=>basla('cift',false));kutu('zaman','ZAMANA KARŞI',()=>basla('asfalt',true));kutu('polis','KOVALAMACA',()=>{},'kilit');kutu('bonus','GÜNLÜK BONUS',()=>galPencere('hediye'));
    const skor=document.createElement('div');skor.className='skorlar';skor.innerHTML=[['Tek',r.asfalt],['Çift',r.cift],['Zaman',r.zaman]].map(([a,v])=>`<span>${a} <b>${v||0}</b></span>`).join('');k.append(skor);
-   dugme(k,'am-geri','‹ Geri',()=>ciz(0))}};
+   dugme(k,'am-geri','‹ Geri',garajaGit)}};
  anaCiz=ciz;d.onclick=()=>ciz(0);ciz(0)}
 let elleVites=false,padElle=localStorage.getItem('teker-padelle')!=='0',padVar=false,bos=false;
 function vitesAdi(){return bos?'N':tersV?'R':String(vites)}
