@@ -210,11 +210,12 @@ body[data-cihaz='tablet'] #app #stage #surus #elfr{right:128px!important;width:6
 #anamenu .am-geri{background:transparent;min-height:44px;font-size:17px;border:0}
 @media(orientation:landscape) and (max-height:500px){#anamenu{padding:12px}#anamenu h1{font-size:28px}#anamenu h1 span,#anamenu h1 small{display:inline;margin:0 6px;letter-spacing:2px}#anamenu div{flex-direction:row;width:min(640px,100%)}#anamenu button{flex:1}}
 #anad{position:absolute;right:10px;top:10px;transform:skewX(-7deg);z-index:4;background:linear-gradient(#ffa040,#e85f00);color:#fff;border:0;border-bottom:3px solid #0008;border-radius:5px;font-weight:900;font-style:italic;font-size:12px;padding:7px 12px}body[data-yol='1'] #anad{display:none}
-#langk{z-index:95!important}body.am #panel,body.am #mode,body.am #head,body.am #anad,body.am #patla,body.am #spin,body.am #eski{visibility:hidden}
+#langk{z-index:95!important}body.am #panel{display:none!important}body.am #mode,body.am #head,body.am #anad,body.am #patla,body.am #spin,body.am #eski{visibility:hidden}
 @media(orientation:landscape){#hizk{left:230px}body[data-cihaz='tablet'] #hizk{left:320px}}
 #panel .group.kats button,#panel .group.parca button,#panel .altbar button{border:0!important;border-bottom:4px solid #0009!important;border-radius:8px;background:linear-gradient(#323b52,#1d2333);font-weight:800;font-style:italic;text-transform:uppercase;text-shadow:0 1px 3px #000;color:#fff}
 #panel .group button[aria-pressed=true]{background:linear-gradient(#ffa040,#d95700)!important}#panel .altbar .teste{background:linear-gradient(#ffa040,#e85f00)!important;font-size:19px;letter-spacing:1px}
 @media(orientation:landscape){#app #stage #surus #lamba{right:72px!important;gap:4px}#app #stage #surus #lamba button{width:30px;min-width:30px;height:30px;min-height:30px;line-height:28px;font-size:13px}}
+#app #stage #surus #kamad{top:64px!important;left:50%!important;right:auto!important;transform:translateX(-50%);z-index:6;white-space:nowrap;font-weight:800}body[data-cihaz='tablet'] #app #stage #surus #kamad{top:78px!important;font-size:16px}
 </style>
 </head>
 <body><div id="splash"><style>
@@ -1398,7 +1399,7 @@ function trafikKur(g){const mat=c=>new THREE.MeshLambertMaterial({color:c}),cam2
   const serit=i%4;return{a,kamyon,x:14000+i*11000,z:SERIT[serit],v:(kamyon?8500:11000)+((i*37)%11)*650,boy:kamyon?3100:2050,gecildi:false}})}
 function trafikKare(dt){if(!TRAFIK)return false;const P=YOL_P;
  for(const q of TRAFIK){let dx=((q.x-surus.x)%P+P*1.5)%P-P/2;dx+=q.v*dt;
-  if(dx<-16000||dx>P*.47){dx=dx<0?55000+Math.random()*40000:30000+Math.random()*50000;q.z=SERIT[Math.floor(Math.random()*4)];q.gecildi=false;for(const o of TRAFIK)if(o!==q&&o.z===q.z&&Math.abs((((o.x-surus.x-dx)%P+P*1.5)%P)-P/2)<12000)dx+=14000}
+  if(dx<-16000||dx>P*.47){dx=70000+Math.random()*18000;q.z=SERIT[Math.floor(Math.random()*4)];q.gecildi=false;for(const o of TRAFIK)if(o!==q&&o.z===q.z&&Math.abs((((o.x-surus.x-dx)%P+P*1.5)%P)-P/2)<9000)dx-=6000}
   const dz=q.z-surus.z,ara=q.boy+2050;
   if(Math.abs(dx)<ara&&Math.abs(dz)<1750){const on=dx>0;dx=on?ara+60:-ara-60;if(on){if(surus.hiz>q.v+2500){sarsinti=70;kafa.v-=900;puan=Math.max(0,puan-100);if(AC&&sesAcik)tik();bildir('💥 ÇARPTIN  −100')}surus.hiz=Math.min(surus.hiz,q.v*.75)}else q.v=Math.min(q.v,Math.max(0,surus.hiz*.9))}
   else q.v=Math.min(q.v+dt*2000,(q.kamyon?8500:11000)+5000);
@@ -1406,7 +1407,7 @@ function trafikKare(dt){if(!TRAFIK)return false;const P=YOL_P;
   q.x=surus.x+dx;q.a.position.set(q.x,0,q.z)}
  return true}
 function yolKur(don){const g=new THREE.Group();don.add(g);const tm=TEMA[tema];YOL_G=tm.en||4200;tasKur();KAYDIR=[];sonDilim=null;ENGEL.clear();efektKur(g);parcaKur(g);HAYVAN=null;TRAFIK=null;if(tm.duz){otobanKur(g);trafikKur(g)}if(tm.orman)hayvanKur(g);km=0;litre=0;
- daglar=null;if(!tm.orman){daglar=new THREE.Group();g.add(daglar);let r=23;const rnd=()=>(r=(r*16807)%2147483647)/2147483647,alt=new THREE.Color(tm.dag[0]),ust=new THREE.Color(tm.dag[1]),mat=new THREE.MeshBasicMaterial({vertexColors:true,fog:false});
+ daglar=null;if(!tm.orman&&!tm.duz){daglar=new THREE.Group();g.add(daglar);let r=23;const rnd=()=>(r=(r*16807)%2147483647)/2147483647,alt=new THREE.Color(tm.dag[0]),ust=new THREE.Color(tm.dag[1]),mat=new THREE.MeshBasicMaterial({vertexColors:true,fog:false});
   for(let i=0;i<26;i++){const q=i/26*TAU,h=4500+rnd()*7500,geo=new THREE.ConeGeometry(6000+rnd()*7000,h,14,5),P=geo.attributes.position,C=[];
    for(let k=0;k<P.count;k++){const y=P.getY(k),u=(y+h/2)/h;if(u<.98){const a=Math.atan2(P.getZ(k),P.getX(k)),f=1+Math.sin(a*5+i)*.16+Math.sin(a*11+y*.002)*.09;P.setX(k,P.getX(k)*f);P.setZ(k,P.getZ(k)*f)}const c=alt.clone().lerp(ust,Math.max(0,(u-.45)*1.8));C.push(c.r,c.g,c.b)}
    geo.setAttribute('color',new THREE.Float32BufferAttribute(C,3));const m=mesh(geo,mat,daglar);m.position.set(Math.cos(q)*44000,h/2-900,Math.sin(q)*44000)}}
@@ -1483,9 +1484,9 @@ let menuAyar=false;
 function anaMenuKur(){setTimeout(()=>{if(mode!=='showroom')setMode('showroom')},0);const m=document.createElement('div');m.id='anamenu';document.body.append(m);
  const d=document.createElement('button');d.id='anad';d.type='button';d.textContent='‹ ANA MENÜ';document.getElementById('stage').append(d);
  const dugme=(ust,cls,ic,is)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=ic;b.onclick=()=>{sesKur();AC?.resume();is()};ust.append(b);return b};
- const ciz=sayfa=>{m.innerHTML='<h1><span>RUST</span>GARAGE<small>MANAGER</small></h1><div></div>';const k=m.lastChild;m.style.display='flex';document.body.classList.add('am');
-  if(!sayfa){dugme(k,'am-yaris','🏁 YARIŞ',()=>ciz(1));dugme(k,'am-garaj','🔧 GARAJ',()=>{m.style.display='none';document.body.classList.remove('am');if(mode!=='showroom')setMode('showroom')})}
-  else{for(const[id,v]of Object.entries(TEMA))if(v.yol){const b=dugme(k,'am-pist',`<i>${TEMA_SIMGE[id]||'🛣️'}</i><b>${L(v.ad)}</b><small>${id==='asfalt'?'Trafikte makas at, puan topla':'Orman parkuru, süreye karşı'}</small>`,()=>{m.style.display='none';document.body.classList.remove('am');if(mode!=='showroom')setMode('showroom');pist=id;try{localStorage.setItem('teker-pist',id)}catch{}testGit(id)});b.style.background=v.zemin}
+ const ciz=sayfa=>{m.innerHTML='<h1><span>RUST</span>GARAGE<small>MANAGER</small></h1><div></div>';const k=m.lastChild;m.style.display='flex';document.body.classList.add('am');requestAnimationFrame(size);
+  if(!sayfa){dugme(k,'am-yaris','🏁 YARIŞ',()=>ciz(1));dugme(k,'am-garaj','🔧 GARAJ',()=>{m.style.display='none';document.body.classList.remove('am');requestAnimationFrame(size);if(mode!=='showroom')setMode('showroom')})}
+  else{for(const[id,v]of Object.entries(TEMA))if(v.yol){const b=dugme(k,'am-pist',`<i>${TEMA_SIMGE[id]||'🛣️'}</i><b>${L(v.ad)}</b><small>${id==='asfalt'?'Trafikte makas at, puan topla':'Orman parkuru, süreye karşı'}</small>`,()=>{m.style.display='none';document.body.classList.remove('am');requestAnimationFrame(size);if(mode!=='showroom')setMode('showroom');pist=id;try{localStorage.setItem('teker-pist',id)}catch{}testGit(id)});b.style.background=v.zemin}
    dugme(k,'am-geri','‹ Geri',()=>ciz(0))}};
  d.onclick=()=>ciz(0);ciz(0)}
 let elleVites=false,padElle=localStorage.getItem('teker-padelle')!=='0',padVar=false,bos=false;
@@ -1945,7 +1946,7 @@ function isikYerlestir(){if(!isikNesne)return;const{s,k}=isikNesne,p=new THREE.V
 
 const TEMA={
  salon:{ad:'Salon',zemin:'',pist:['#1c2029',.28],spot:3.6},
- asfalt:{ad:'Otoban',yol:true,duz:true,en:4300,zemin:'linear-gradient(#4f8fd6,#a9cdee 48%,#6f8f55)',sis:'#b9d3ea',ses:{tip:'bandpass',f:420,q:.6,gen:.07},
+ asfalt:{ad:'Otoban',yol:true,duz:true,en:4300,zemin:'linear-gradient(#4f8fd6,#a9cdee 48%,#6f8f55)',sis:'#a9cdee',ses:{tip:'bandpass',f:420,q:.6,gen:.07},
   toz:'#8d8a80',dag:['#5f7f8c','#9db8c4'],yer:'#6f9348',yolu:'#3c3f45',iz:'#22242a',kenar:'#8f8a7c',agac:['cam','genis','genis'],kacta:230,isik:2.2,yakin:1700},
  amazon:{ad:'Amazon',yol:true,orman:true,zemin:'linear-gradient(#6f97ad,#b7c9b4 45%,#2f4a30)',sis:'#a9bda8',kus:true,ses:{tip:'bandpass',f:4200,q:6,gen:.05},
   toz:'#7a5a3c',dag:['#35523f','#5d7a62'],yer:'#34501f',yolu:'#8a5a38',iz:'#5e3b23',kenar:'#4a5a24',agac:['genis','dev','genis','palmiye','cali','ot','ot'],kacta:640,isik:1.9,yakin:1500}};
@@ -2137,7 +2138,7 @@ function langUI(){ustBilgi();tdonUI();document.documentElement.lang=lang;documen
 let taslak=null;
 let odak=null;
 function temaUygula(){const s=mode==='showroom';if(!s){key.position.set(4,6,7);isikModu=false;ayrik=false;ctl.enabled=true}R.setPixelRatio(Math.min(devicePixelRatio,KALITE[kalite].pr));size();
- geceUygulanan=-1;geceN=0;R.toneMappingExposure=1.05;const yol=s&&!!TEMA[tema].yol;scene.fog=yol?new THREE.Fog(TEMA[tema].sis,220,900):null;if(!yol){ctl.minDistance=CTL0.min;ctl.maxDistance=CTL0.max;ctl.enablePan=CTL0.pan;ctl.maxPolarAngle=CTL0.pol;KAMUZ.value=0}if(mode==='parca')ctl.maxDistance=300;document.getElementById('stage').dataset.yol=yol?1:'';document.getElementById('stage').dataset.show=s?1:'';gaz=0;document.getElementById('stage').style.background=s?TEMA[tema].zemin:'';key.intensity=s?(TEMA[tema].isik||1):1.6;rimL.intensity=s?.9:1.5;dirty=3}
+ geceUygulanan=-1;geceN=0;R.toneMappingExposure=1.05;const yol=s&&!!TEMA[tema].yol;scene.fog=yol?new THREE.Fog(TEMA[tema].sis,TEMA[tema].duz?200:220,TEMA[tema].duz?840:900):null;if(!yol){ctl.minDistance=CTL0.min;ctl.maxDistance=CTL0.max;ctl.enablePan=CTL0.pan;ctl.maxPolarAngle=CTL0.pol;KAMUZ.value=0}if(mode==='parca')ctl.maxDistance=300;document.getElementById('stage').dataset.yol=yol?1:'';document.getElementById('stage').dataset.show=s?1:'';gaz=0;document.getElementById('stage').style.background=s?TEMA[tema].zemin:'';key.intensity=s?(TEMA[tema].isik||1):1.6;rimL.intensity=s?.9:1.5;dirty=3}
 function ayarUI(){const k=document.createElement('div');k.className='kart';const el=(t2,c,m)=>{const e=document.createElement(t2);if(c)e.className=c;if(m!==undefined)e.textContent=m;k.append(e);return e};
  el('h3','',L('Ayarlar'));el('small','',L('Dil'));const dl=el('div','diller');
  for(const[kod,ad2]of Object.entries(DILLER)){const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',lang===kod);b.innerHTML=`<i>${BAYRAK[kod]}</i>`;b.append(ad2);b.onclick=()=>{const s=document.getElementById('lang');s.value=kod;s.onchange({target:s})};dl.append(b)}
