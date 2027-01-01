@@ -478,6 +478,13 @@ html body #menu .dbtn,html body #menu .mbuyuk{min-height:0!important;padding-top
 html body #anamenu .apara{position:fixed;top:8px;right:10px;font:italic 900 clamp(13px,4.4vmin,22px) system-ui;color:#6ef08a;background:#0b0d1299;border-radius:20px;padding:3px 13px;pointer-events:none;z-index:3}
 @media(orientation:landscape){html body #anamenu div.ana{top:auto!important;bottom:2.5vh!important;transform:none!important;right:2vw!important;margin:0!important}}
 html body #anamenu[data-sayfa='1']{background:#1d1e22!important}
+/* garaj: kutular ekran boyuna göre küçük */
+html body #gal .renk{width:clamp(30px,8.4vmin,48px)!important;height:clamp(26px,7.2vmin,42px)!important;min-height:0!important;border-width:2px!important;font-size:8px!important}
+html body #gal button.renk.ozel{font-size:16px!important}
+html body #gal .jant{width:clamp(40px,11vmin,60px)!important;height:auto!important;min-height:0!important}
+html body #gal .jant svg,html body #gal .jant img{width:clamp(24px,7vmin,40px)!important;height:auto!important}
+html body #gal .gsek button{min-height:28px!important;height:28px;font-size:clamp(11px,3vmin,15px)!important;padding:0 10px!important}
+html body #gal .gsol button{transform:scale(.84);transform-origin:top left;margin-bottom:-8px}
 </style>
 </head>
 <body><div id="splash"><style>
@@ -1868,7 +1875,7 @@ function kazaBitir(){const b=document.getElementById('bitis');if(!b)return;const
  <div class="kdugme">${[['ev','Ana sayfa'],['garaj','Garaj'],['tekrar','Tekrar']].map(([k,a])=>`<button type="button">${ikm(k)}<small>${a}</small></button>`).join('')}</div>`;
  // sayaçlar sıfırdan yükselir
  {const bas=performance.now(),l=[...b.querySelectorAll('[data-say]')];const adim=()=>{const u=Math.min(1,(performance.now()-bas)/1100),k=1-(1-u)**3;for(const e of l)e.textContent=Math.round(+e.dataset.say*k);if(u<1)requestAnimationFrame(adim)};adim()}
- b.style.display='flex';const[t0,t1,t2]=b.querySelectorAll('button');t0.onclick=()=>{testGit('salon');setTimeout(()=>anaCiz?.(0),150)};t1.onclick=()=>{testGit('salon');setTimeout(galAc,350)};t2.onclick=()=>testGit(tema)}
+ b.style.display='flex';const[t0,t1,t2]=b.querySelectorAll('button');t0.onclick=()=>anaCiz?.(0);t1.onclick=()=>{testGit('salon');galAc()};t2.onclick=()=>testGit(tema)}
 function trafikKare(dt){if(!TRAFIK)return false;
  kivilcimKare(dt);
  if(zamanModu&&!bitti&&geriSay<=0&&!document.getElementById('tepepanel')&&(kalan-=dt)<=0){kalan=0;bitisBaslik='SÜRE DOLDU';bitti=true;kazaOldu=true;pedal=joy=yan=0;kazaBitir()}
@@ -2043,7 +2050,7 @@ function menuCiz(){const m=document.getElementById('menu');if(!m)return;m.textCo
  const kapat=()=>{document.body.dataset.menu='';dirty=3};
  const surusAcik=!!TEMA[tema].yol;el(kutu2,'h2','',L(surusAcik?'DURAKLATILDI':'Ayarlar'));if(!surusAcik)menuAyar=true;
  if(!menuAyar){const d4=el(kutu2,'div','dort'),ik=(k,ad,is,c)=>{const b=el(d4,'button','dbtn'+(c||''));b.type='button';b.innerHTML=ikm(k)+'<b>'+L(ad)+'</b>';b.onclick=is};
-  ik('ev','Ana menü',()=>{kapat();testGit('salon');setTimeout(()=>anaCiz?.(0),150)});ik('ayar','Ayarlar',()=>{menuAyar=true;digerAcik=false;menuCiz();document.getElementById('menu').scrollTop=0});ik('tekrar','Tekrar',()=>{kapat();testGit(tema)});ik('devam','Devam',kapat,' ana');
+  ik('ev','Ana menü',()=>{kapat();anaCiz?.(0)});ik('ayar','Ayarlar',()=>{menuAyar=true;digerAcik=false;menuCiz();document.getElementById('menu').scrollTop=0});ik('tekrar','Tekrar',()=>{kapat();testGit(tema)});ik('devam','Devam',kapat,' ana');
   return}
  const kayit=(a,v)=>{try{localStorage.setItem(a,v)}catch{}};
  const satir=ad=>{const s=el(kutu2,'div','sat');el(s,'b','',ad);return el(s,'div','sag')};
@@ -2178,8 +2185,8 @@ function galKur(){build();temaUygula();showroomUI();view();dirty=3}
 const galSahip=g=>ARABALAR.filter(a=>g.sahip[a.id]).length;
 function galSec(n){sepetBos();const g=galOku();galNo=(n+ARABALAR.length)%ARABALAR.length;const a=ARABALAR[galNo];galYukle(a,g);if(g.sahip[a.id]&&g.secili!==a.id){g.secili=a.id;galYaz(g);sYaz()}galKur();galCiz()}
 function galAc(){if(document.getElementById('gal'))return;const g=galOku();if(!g.ayar[g.secili]){g.ayar[g.secili]={...S};galYaz(g)}
- sepetBos();galNo=Math.max(0,ARABALAR.findIndex(a=>a.id===g.secili));const o=document.createElement('div');o.id='gal';document.getElementById('stage').append(o);document.body.classList.add('galeri');o.onclick=galTik;galYukle(ARABALAR[galNo],g);galKur();galCiz();requestAnimationFrame(size)}
-function galKapat(){const o=document.getElementById('gal');if(!o)return;document.getElementById('ozelp')?.querySelector('button')?.click();sepetBos();const g=galOku(),a=ARABALAR.find(x=>x.id===g.secili)||ARABALAR[0];galYukle(a,g);sYaz();o.remove();document.body.classList.remove('galeri');galKur();requestAnimationFrame(size)}
+ sepetBos();galNo=Math.max(0,ARABALAR.findIndex(a=>a.id===g.secili));const o=document.createElement('div');o.id='gal';document.getElementById('stage').append(o);cam.zoom=.55;cam.updateProjectionMatrix();document.body.classList.add('galeri');o.onclick=galTik;galYukle(ARABALAR[galNo],g);galKur();galCiz();requestAnimationFrame(size)}
+function galKapat(){const o=document.getElementById('gal');if(!o)return;document.getElementById('ozelp')?.querySelector('button')?.click();sepetBos();const g=galOku(),a=ARABALAR.find(x=>x.id===g.secili)||ARABALAR[0];galYukle(a,g);sYaz();o.remove();cam.zoom=1;cam.updateProjectionMatrix();document.body.classList.remove('galeri');galKur();requestAnimationFrame(size)}
 // atölyede yapılan değişiklik seçili arabaya yazılır
 function galSakla(){const g=galOku();g.ayar[g.secili]={...S};galYaz(g)}
 function siluet(a,c){const K=KP[a.s?.kaptip||'hb']||KP.hb,y=v=>1900-v,u=K.ust.map(([x,v])=>`L${x+1800} ${y(v)}`).join('');return`<svg viewBox="0 0 3600 1750"><path d="M140 ${y(300)}${u}L3460 ${y(300)}Z" fill="${c}"/><path d="M${K.xr+1800} ${y(K.ust[3][1])}L${K.ct+1800} ${y(K.H)}H${K.x1+1800}L${K.xa+1830} ${y(955)}Z" fill="${c}" stroke="#0007" stroke-width="40"/><path d="M${K.ct+1870} ${y(K.H-100)}H${K.x1+1760}L${K.xa+1700} ${y(1010)}H${K.xr+1900}Z" fill="#1c2b3a"/>${[-1060,1060].map(x=>`<circle cx="${x+1800}" cy="${y(330)}" r="340" fill="#111"/><circle cx="${x+1800}" cy="${y(330)}" r="170" fill="#c8ccd2"/>`).join('')}</svg>`}
@@ -2262,8 +2269,10 @@ function anaMenuKur(){setTimeout(()=>{if(mode!=='showroom')setMode('showroom')},
  const d=document.createElement('button');d.id='anad';d.type='button';d.textContent='‹ ANA MENÜ';document.getElementById('stage').append(d);
  const dugme=(ust,cls,ic,is)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=ic;b.onclick=()=>{sesKur();AC?.resume();is()};ust.append(b);return b};
  const garajaGit=()=>{m.style.display='none';document.body.classList.remove('am');requestAnimationFrame(size);if(mode!=='showroom')setMode('showroom');if(vitrin)testGit('salon');galAc()};
+ let anaHazir=false;
  const ciz=sayfa=>{if(kart)kartKapat();ayrik=false;if(mode!=='showroom'||odak){odak=null;setMode('showroom')}m.innerHTML=`<b class="apara">${pb()}${para.toLocaleString('tr')}</b><h1><span>RUST</span>GARAGE<small>MANAGER</small></h1><div></div>`;m.querySelector('.kose')?.remove();m.dataset.sayfa=sayfa||0;const k=m.lastChild;m.style.display='flex';document.body.classList.add('am');requestAnimationFrame(size);
-  setTimeout(()=>{if(m.style.display!=='none')vitrinBasla()},250);
+  // mod ekranı düz zeminli: arkada sahne kurmaya gerek yok. Diğerlerinde sahne aynı anda kurulur (ilk açılış hariç)
+  if(sayfa!==1){if(anaHazir)vitrinBasla();else setTimeout(()=>{anaHazir=true;if(m.style.display!=='none'&&m.dataset.sayfa!=='1')vitrinBasla()},250)}
   if(!sayfa){k.className='ana';dugme(k,'am-yaris',ikm('devam')+'OYNA',garajaGit);dugme(k,'am-garaj',ikm('garaj')+'GARAJ',garajaGit);dugme(k,'am-garaj',ikm('ayar')+'AYARLAR',()=>{document.body.dataset.menu=1;menuAyar=true;digerAcik=false;menuCiz()});
    const kose=document.createElement('div');kose.className='kose';m.append(kose);const ks=(ik,ad,is)=>{const b=dugme(kose,'am-kose',ikm(ik)+'<small>'+ad+'</small>',is)};ks('hediye','Hediye',()=>galPencere('hediye'));ks('kupa','Rekorlar',()=>ciz(2));ks('cikis','Çıkış',ayril)}
   else if(sayfa===2){k.style.cssText='flex-direction:column;align-items:center';profSayfa(k);dugme(k,'am-geri','‹ Geri',()=>ciz(0))}
