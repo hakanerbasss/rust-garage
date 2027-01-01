@@ -431,6 +431,9 @@ body[data-yol] #menu .sat .kutu{height:30px!important;min-height:30px!important;
 body[data-yol] #menu .altbar .mbuyuk,body[data-yol] #menu .mbuyuk{min-height:34px!important;font-size:13px!important;padding:4px 10px!important;margin:4px 0 0!important}body[data-yol] #menu .diger{gap:3px 18px!important}
 body[data-yol] #menu .dort{max-width:400px;margin:0 auto}body[data-yol] #menu .dbtn{min-height:84px!important;font-size:12px!important}body[data-yol] #menu .dbtn svg{width:34px!important;height:34px!important}
 html body #anamenu button.kare{width:min(104px,14vw)!important;flex:0 0 auto!important;font-size:11px!important}#anamenu .modlar2 h2{font-size:22px!important}}
+html body #sayac{font-family:'Roboto Condensed','sans-serif-condensed','Arial Narrow',system-ui,sans-serif!important;font-stretch:condensed;font-weight:900!important;font-style:italic!important;font-size:130px!important;line-height:1;color:transparent!important;background:linear-gradient(#fff3a0 20%,#ffc400 50%,#f07800 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0!important;text-shadow:none!important;filter:drop-shadow(3px 0 0 #1c1204) drop-shadow(-3px 0 0 #1c1204) drop-shadow(0 3px 0 #1c1204) drop-shadow(0 -3px 0 #1c1204) drop-shadow(0 8px 6px #0009);padding:0 18px;animation:sayacvur .45s ease-out}
+@keyframes sayacvur{from{transform:translate(-50%,-50%) scale(1.9);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+html body #gal .gok,html body #gal .ggeri,html body #gal .gfoto{background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:0 2px 6px #000;filter:drop-shadow(0 2px 4px #000c)}
 </style>
 </head>
 <body><div id="splash"><style>
@@ -1293,7 +1296,7 @@ const KOLRENK={siyah:'#23252b',kahve:'#5a3a26',kirmizi:'#8c1d18',mavi:'#1c3f73',
 function kumasMat(){const m=new THREE.MeshStandardMaterial({color:KOLRENK[S.koltukRenk]||KOLRENK.siyah,roughness:S.koltukTip==='klasik'?.5:.88,metalness:0});
  if(!temiz('koltuk'))m.map=tuval(256,256,x=>{let r=41;const n=()=>(r=(r*16807)%2147483647)/2147483647;x.fillStyle='#d8d4cc';x.fillRect(0,0,256,256);for(let i=0;i<90;i++){x.fillStyle=i%3?`rgba(60,45,30,${.15+n()*.35})`:`rgba(255,250,235,${.3+n()*.5})`;x.beginPath();x.ellipse(n()*256,n()*256,4+n()*26,3+n()*14,n()*3,0,TAU);x.fill()}x.strokeStyle='#8a7650';x.lineWidth=4;for(let i=0;i<9;i++){const a=n()*256,b=n()*256;x.beginPath();x.moveTo(a,b);x.lineTo(a+n()*40-20,b+n()*16-8);x.lineTo(a+n()*50-10,b+n()*30-15);x.stroke()}});
  if(m.map){m.map.wrapS=m.map.wrapT=THREE.RepeatWrapping;m.map.repeat.set(.004,.004)}return m}
-function koltukYap(g,h,kx,kz){const tip=S.koltukTip,kumas=kumasMat(),serit=boya(BC[S.mrenk][1],.7,.1),krom=boya('#aab0ba',.3,.95),kabuk=boya('#15161a',.3,.6),o=new THREE.Group();o.position.set(kx,h+10,kz);g.add(o);
+function koltukYap(g,h,kx,kz){const tip=S.koltukTip,kumas=kumasMat(),serit=boya(BC[S.mrenk][1],.7,.1),krom=boya('#aab0ba',.3,.95),kabuk=boya('#15161a',.3,.6),o=new THREE.Group();o.position.set(kx,h+10,kz);o.scale.y=.82;g.add(o);
  const s=new THREE.Group();s.position.set(-230,60,0);s.rotation.z=tip==='yaris'?.28:.18;o.add(s);
  const yk=(w,yy,d,r,m,ana,x,y,z)=>{const q=mesh(yuvarlak(w,yy,d,r),m,ana);q.position.set(x,y,z);return q};
  for(const z of[-150,150])boru(o,[-200,-60,z],[200,-60,z],16,krom);
@@ -1674,7 +1677,7 @@ function otobanKur(g){const yazi=(w,h,zemin,satir,renk='#fff')=>tuval(w,h,x=>{x.
   rek.forEach((m,i)=>{const x=tur+(i+.28)*YOL_P/4,z=(i%2?1:-1)*(YOL_G+3400);for(const d of[-1300,1300])kutu(160,2600,160,demir,x+60,1300,z+d,g);pano(4200,2100,m,x,3300,z,g)});
   for(let i=0;i<24;i++){const x=tur+i*YOL_P/24;for(const s of[-1,1]){kutu(110,4600,110,demir,x,2300,s*(YOL_G+1300),g);kutu(100,80,900,demir,x,4560,s*(YOL_G+900),g);kutu(320,90,240,lamba,x,4500,s*(YOL_G+480),g)}}birlestirMat(g)}}
 // aynı malzemeli parçalar tek mesh olur (çizim çağrısı azalır)
-function sayiGoster(s){let e=document.getElementById('sayac');if(!e){e=document.createElement('div');e.id='sayac';document.getElementById('stage').append(e)}e.textContent=s;e.style.display=s===''?'none':''}
+function sayiGoster(s){let e=document.getElementById('sayac');if(!e){e=document.createElement('div');e.id='sayac';document.getElementById('stage').append(e)}e.textContent=s;e.style.display=s===''?'none':'';e.style.animation='none';void e.offsetWidth;e.style.animation=''}
 function birlestirMat(grup){grup.updateMatrixWorld(true);const ters=grup.matrixWorld.clone().invert(),kova=new Map(),sil=[];
  grup.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;let q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();for(const a of Object.keys(q.attributes))if(!['position','normal','uv'].includes(a))q.deleteAttribute(a);q.clearGroups();q.applyMatrix4(ters.clone().multiply(o.matrixWorld));if(!kova.has(o.material))kova.set(o.material,[]);kova.get(o.material).push(q);sil.push(o)});
  grup.clear();for(const[m,l]of kova){const q=mergeGeometries(l);if(!q)continue;const o=mesh(q,m,grup);o.raycast=()=>{}}return grup}
@@ -2062,7 +2065,7 @@ const paraYaz=()=>{try{localStorage.setItem('teker-para',para)}catch{}ustBilgi()
 const sYaz=()=>{try{localStorage.setItem('teker1',JSON.stringify(S))}catch{}};
 const YRENK={guc:['#ff5a36','GÜÇ'],man:['#35d05a','MANEVRA'],fren:['#27c4ff','FREN']};
 const galDeger=(a,k,g=galOku())=>Math.round(a[k]*(1+.05*(g.yuk[a.id]?.[k]||0)));
-function galEtki(o){const g=galOku(),a=ARABALAR.find(x=>x.id===g.secili)||ARABALAR[0];o.guc*=(galDeger(a,'guc',g)/25)**.45;o.tutus*=(galDeger(a,'man',g)/20)**.2;o.fren*=(galDeger(a,'fren',g)/20)**.35}
+function galEtki(o){const g=galOku(),a=ARABALAR.find(x=>x.id===g.secili)||ARABALAR[0];const gc=galDeger(a,'guc',g);o.vmax=Math.min(270,130+Math.max(0,gc-25)*2.4)*277.77*Math.min(o.hizx,1.12);o.guc*=(gc/25)**.45;o.tutus*=(galDeger(a,'man',g)/20)**.2;o.fren*=(galDeger(a,'fren',g)/20)**.35}
 // seçili arabanın parçaları S'de durur; başka arabaya bakarken saklanıp geri yüklenir
 function galYukle(a,g){const temel=g.ayar.kirlangic||g.ayar[g.secili];Object.assign(S,g.ayar[a.id]||Object.assign({},temel,{kap:'takili',far:'var',sinyal:'var',aku:'var',ozel:''},a.s))}
 function galKur(){build();temaUygula();showroomUI();view();dirty=3}
@@ -2095,8 +2098,9 @@ function ozelRenk(){if(document.getElementById('ozelp'))return;const eski={krenk
  const hex=()=>'#'+new THREE.Color().setHSL(ton.value/360,.85,koyu.value/100,THREE.SRGBColorSpace).getHexString();
  const uygula=a=>{Object.assign(S,a);build();dirty=3};let bek=0;
  const onizle=()=>{clearTimeout(bek);bek=setTimeout(()=>uygula({krenk:'ozelrenk',krenkHex:hex(),kap:'takili'}),120);koyu.style.setProperty('--r',`hsl(${ton.value},85%,50%)`)};ton.oninput=koyu.oninput=onizle;koyu.style.setProperty('--r','hsl(200,85%,50%)');
- geri.onclick=()=>{clearTimeout(bek);uygula(eski);o.remove();galCiz()};
- al.onclick=()=>{if(para<UC)return;clearTimeout(bek);para-=UC;paraYaz();uygula({krenk:'ozelrenk',krenkHex:hex(),kap:'takili'});sYaz();const g=galOku(),a=ARABALAR[galNo];g.ayar[a.id]={...S};galYaz(g);o.remove();galCiz()}}
+ const dis=e=>{if(o.contains(e.target))return;e.stopPropagation();e.preventDefault();geri.onclick()},birak=()=>removeEventListener('pointerdown',dis,true);
+ geri.onclick=()=>{birak();clearTimeout(bek);uygula(eski);o.remove();galCiz()};setTimeout(()=>addEventListener('pointerdown',dis,true),250);
+ al.onclick=()=>{if(para<UC)return;birak();clearTimeout(bek);para-=UC;paraYaz();uygula({krenk:'ozelrenk',krenkHex:hex(),kap:'takili'});sYaz();const g=galOku(),a=ARABALAR[galNo];g.ayar[a.id]={...S};galYaz(g);o.remove();galCiz()}}
 function galTik(e){const dg=e.target.closest('[data-g]');if(!dg)return;const[k,v]=dg.dataset.g.split(':'),g=galOku(),a=ARABALAR[galNo];sesKur();AC?.resume();cal('vites',.6,2,0,'arayuz',.01);
  const ode=f=>{if(para<f)return false;para-=f;paraYaz();return true};
  if(k==='foto'){document.body.classList.add('foto');setTimeout(()=>addEventListener('pointerup',()=>document.body.classList.remove('foto'),{once:true}),300);return}
@@ -2426,7 +2430,7 @@ function surusKare(dt){if(!vitrin&&TRAFIK)fpsKare();if(vitrin&&TRAFIK){geriSay=0
  if(dumanKare(Math.min(dt,.1)))degisti=true;
  if(geceKare(Math.min(dt,.1),!!yol))degisti=true;
  if(lambaKare())degisti=true;if(efektKare(dt))degisti=true;if(parcaKare(dt))degisti=true;
- if(yol){const tavan=VITES[vites-1]*AYAR.hizx,g2=tersV&&gaz>0?-gaz:gaz,hedef=g2>0?tavan*g2:g2<0?5500*g2:0,once=surus.yon;let ivme=gaz?IVME[vites-1]:2600;if(gaz>0&&vites>1&&surus.hiz<VITES[vites-2]*.55)ivme*=.6;if(gaz>0&&TEMA[tema].duz)ivme*=1.5;if(gaz>0)ivme*=(.75+.25*AYAR.tutus)*AYAR.agir*AYAR.guc;if(gaz>0&&TEMA[tema].duz)ivme=performance.now()<vitesT?0:[7500,4800,3400,2600,2000][vites-1]*(.8+.2*AYAR.tutus)*AYAR.agir*AYAR.guc;if(Math.abs(hedef)<Math.abs(surus.hiz))ivme=gaz<0&&surus.hiz>0?28000*AYAR.fren*AYAR.tutus*(Math.abs(drift)>.1?.6:1):4000;
+ if(yol){const tavan=Math.min(VITES[vites-1]*AYAR.hizx,AYAR.vmax||1e9),g2=tersV&&gaz>0?-gaz:gaz,hedef=g2>0?tavan*g2:g2<0?5500*g2:0,once=surus.yon;let ivme=gaz?IVME[vites-1]:2600;if(gaz>0&&vites>1&&surus.hiz<VITES[vites-2]*.55)ivme*=.6;if(gaz>0&&TEMA[tema].duz)ivme*=1.5;if(gaz>0)ivme*=(.75+.25*AYAR.tutus)*AYAR.agir*AYAR.guc;if(gaz>0&&TEMA[tema].duz)ivme=performance.now()<vitesT?0:[4200,3300,2600,2000,1600][vites-1]*(.8+.2*AYAR.tutus)*AYAR.agir*AYAR.guc*Math.max(.2,1-(Math.abs(surus.hiz)/(AYAR.vmax||1e9))**3);if(Math.abs(hedef)<Math.abs(surus.hiz))ivme=gaz<0&&surus.hiz>0?28000*AYAR.fren*AYAR.tutus*(Math.abs(drift)>.1?.6:1):4000;
   surus.hiz+=Math.sign(hedef-surus.hiz)*Math.min(Math.abs(hedef-surus.hiz),dt*ivme);if(document.getElementById('tepepanel'))surus.hiz=0;hizYaz();dunyaKaydir();if(TEMA[tema].duz&&trafikKare(Math.min(dt,.1)))degisti=true;document.getElementById('hud').style.display='';
   if(surus.hiz){const d=surus.hiz*dt,eski=araba.position.clone(),aks=DINGIL,sapAc=dirAci*.9/(1+Math.abs(surus.hiz)/(13000*AYAR.tutus**2));
    const onceki=[surus.x,surus.z,surus.yon],vurduOnce=carpti();const git=surus.yon-drift,ax=surus.x-Math.cos(surus.yon)*aks+Math.cos(git)*d,az=surus.z+Math.sin(surus.yon)*aks-Math.sin(git)*d;const sinir=8000*AYAR.tutus/Math.max(1500,Math.abs(surus.hiz)),oran=Math.tan(sapAc)/(2*DINGIL)*Math.abs(surus.hiz);surus.yon+=Math.tan(sapAc)*d/(2*DINGIL)*Math.min(1,sinir/Math.max(1e-6,Math.abs(oran)))*(1+Math.min(.2,Math.abs(drift)*.7));
