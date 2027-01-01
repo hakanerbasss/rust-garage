@@ -476,6 +476,7 @@ html body #anamenu .skorlar{background:#0006!important;font-size:clamp(10px,2.8v
 html body #anamenu button.am-geri{min-height:0!important;height:clamp(30px,9vmin,46px)!important;font-size:clamp(11px,3vmin,16px)!important;background:#0d162c5c!important;border:1px solid #ffffff4d!important;border-radius:999px!important;box-shadow:none!important}
 html body #menu .dbtn,html body #menu .mbuyuk{min-height:0!important;padding-top:1.9vmin!important;padding-bottom:1.9vmin!important;font-size:clamp(12px,3.4vmin,19px)!important;box-shadow:none!important;opacity:.9}
 html body #anamenu .apara{position:fixed;top:8px;right:10px;font:italic 900 clamp(13px,4.4vmin,22px) system-ui;color:#6ef08a;background:#0b0d1299;border-radius:20px;padding:3px 13px;pointer-events:none;z-index:3}
+@media(orientation:landscape){html body #anamenu div.ana{top:auto!important;bottom:2.5vh!important;transform:none!important;right:2vw!important;margin:0!important}}
 </style>
 </head>
 <body><div id="splash"><style>
@@ -1554,7 +1555,7 @@ function frenSesi(g0=.25){const sessiz=PUAN[S.fbal][3],guc=PUAN[S.fbal][0],k=+S.
 // ---- ses paketi: gerçek kayıtlar (kaynaklar: Ayarlar > Ses kaynakları) ----
 const SES={};let sesHazir=false;
 function sesYukle(){for(const[k,b]of Object.entries(SES64)){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);AC.decodeAudioData(u.buffer).then(a=>{SES[k]=a}).catch(()=>{})}}
-function cal(ad,gen=1,hiz=1,gec=0,kanalAd='araba',bas=0,sure){if(!AC||!sesAcik||!SES[ad])return null;const s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime+gec;s.buffer=SES[ad];s.playbackRate.value=hiz;g.gain.value=gen;s.connect(g).connect(KAN[kanalAd]||anaSes);if(sure){g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(gen,t+sure*.3);g.gain.linearRampToValueAtTime(.001,t+sure);s.start(t,bas,sure*hiz)}else s.start(t,bas);return{s,g}}
+function cal(ad,gen=1,hiz=1,gec=0,kanalAd='araba',bas=0,sure){if(!AC||!sesAcik||!SES[ad]||(vitrin&&kanalAd!=='arayuz'))return null;const s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime+gec;s.buffer=SES[ad];s.playbackRate.value=hiz;g.gain.value=gen;s.connect(g).connect(KAN[kanalAd]||anaSes);if(sure){g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(gen,t+sure*.3);g.gain.linearRampToValueAtTime(.001,t+sure);s.start(t,bas,sure*hiz)}else s.start(t,bas);return{s,g}}
 const dongulu=(ad,hedef)=>{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=SES[ad];s.loop=true;g.gain.value=0;s.connect(g).connect(hedef);s.start();return{s,g}};
 // motor: dört devir kaydı devre göre karışır; egzoz tipi tonu ve sertliği değiştirir
 const MOTORSET={four:{d:[1518,2439,4334,5624],en:5700},six:{d:[757,1400,3550,6000],en:5800},v8:{d:[750,1507,2790,4392],en:4700}};
@@ -1565,7 +1566,7 @@ function motorSesiKare(acik){const set=S.motorTip==='v8'?'v8':S.motorTip==='v6'?
  const v=Math.abs(surus.hiz),bas=gaz>0?1:0,devir=Math.min(1.1,v/VITES[vites-1]),hedef=900+devir*(M.en-900)+(bas&&devir<.5?700*(1-devir*2):0)+(debr&&pedal>0?2600:0);devirY+=(hedef-devirY)*.18;
  const r=Math.max(M.d[0]*.85,devirY),d=M.d;let i=0;while(i<2&&r>d[i+1])i++;const u=Math.max(0,Math.min(1,(r-d[i])/(d[i+1]-d[i])));
  motorSes.l.forEach((q,j)=>{const g=j===i?Math.cos(u*Math.PI/2):j===i+1?Math.sin(u*Math.PI/2):0;q.g.gain.setTargetAtTime(g,n,.05);q.s.playbackRate.setTargetAtTime(Math.max(.6,Math.min(1.7,r/d[j]))*(S.motorTip==='turbo'?1.06:1),n,.05)});
- motorSes.f.frequency.setTargetAtTime(E.lp[bas],n,.1);motorSes.sh.gain.value=E.bas||0;const kes=performance.now()<vitesT;motorSes.gg.gain.setTargetAtTime(acik?E.gen*(bas?1:.55)*(.75+devir*.25)*(kes?.2:1):0,n,kes?.015:.08);
+ motorSes.f.frequency.setTargetAtTime(E.lp[bas],n,.1);motorSes.sh.gain.value=E.bas||0;const kes=performance.now()<vitesT;motorSes.gg.gain.setTargetAtTime(acik&&!vitrin?E.gen*(bas?1:.55)*(.75+devir*.25)*(kes?.2:1):0,n,kes?.015:.08);
  if(acik&&!bas&&oncekiBas&&E.pat&&devirY>2200)patT=.9;oncekiBas=bas;
  if(patT>0){patT-=1/60;if(Math.random()<.16*E.pat)cal(E.pat>.8&&Math.random()<.4?'patlama':'pat',.5+E.pat*.6,.85+Math.random()*.4)}}
 let sonVites=1,sinyalOnce=false,vitesT=0;
@@ -1879,7 +1880,10 @@ function trafikKare(dt){if(!TRAFIK)return false;
  if(!bitti&&turO.enHiz<surus.hiz)turO.enHiz=surus.hiz;
  if(geriSay>0){geriSay-=dt;surus.hiz=0;const s=Math.ceil(geriSay-.2);if(s!==sonSayi){sonSayi=s;sayiGoster(s>0?s:'');cal('vites',.9,s>0?1.6:2.4,0,'arayuz',.01)}if(geriSay<=0){sayiGoster('');surus.hiz=11000}}
  if(seriT>0&&(seriT-=dt)<=0)seri=0;if(puan>enPuan)enPuan=puan;const P=YOL_P,fark=x=>((x-surus.x)%P+P*1.5)%P-P/2;
- if(vitrin){const L=46000;TRAFIK.forEach((q,i)=>{const[s,v,bas]=[[1,9400,-26000],[3,4900,-9000],[1,9400,-11000],[3,4900,14000],[1,9400,4000],[0,10600,-2000]][i%6];let dx=q.vit?fark(q.x)+(q.v-surus.hiz)*dt:bas;q.vit=true;if(dx>16000)dx-=L;else if(dx<-30000)dx+=L;q.v=v;q.z=q.hz=SERIT[s];q.bekle=false;q.karsi=false;q.a.rotation.y=0;q.fren=0;q.hayalet=0;q.sinT=0;q.degis=q.kac=null;q.kaza=false;q.gecildi=false;q.sl.visible=q.sr.visible=false;if(q.fl)q.fl.visible=false;if(q.gc)q.gc.visible=geceN>.5;q.a.visible=true;q.x=surus.x+dx;q.a.position.set(q.x,0,q.z)});return true}
+ if(vitrin){let n=TRAFIK.findIndex(q=>q.vit);if(n<0){n=0;TRAFIK.forEach((q,i)=>{q.vit=i===0;q.vdx=undefined})}let q=TRAFIK[n],yavas=n%2,v=yavas?4900:9400,dx=q.vdx===undefined?(yavas?16000:-14000):fark(q.x)+(q.v-surus.hiz)*dt;
+  if(dx>20000||dx<-24000){q.vit=false;q.vdx=undefined;n=(n+1)%TRAFIK.length;q=TRAFIK[n];q.vit=true;yavas=n%2;v=yavas?4900:9400;dx=yavas?20000:-24000}
+  TRAFIK.forEach(o=>{if(o!==q){o.bekle=true;o.a.visible=false}});
+  q.v=v;q.vdx=dx;q.z=q.hz=SERIT[yavas?3:1];q.bekle=false;q.karsi=false;q.a.rotation.y=0;q.fren=0;q.hayalet=0;q.sinT=0;q.degis=q.kac=null;q.kaza=false;q.gecildi=false;q.sl.visible=q.sr.visible=false;if(q.fl)q.fl.visible=false;if(q.gc)q.gc.visible=geceN>.5;q.a.visible=true;q.x=surus.x+dx;q.a.position.set(q.x,0,q.z);return true}
  for(const q of TRAFIK){q.vit=false;let dx=fark(q.x)+(q.bekle?0:(q.karsi?-q.v:q.v)*dt);
   if(q.bekle||dx<-16000||dx>P*.47){let uc=-1e9;for(const o of TRAFIK)if(o!==q&&!o.bekle)uc=Math.max(uc,fark(o.x));const yeni=Math.max(68000,uc+24000+Math.random()*16000);
    // yer yoksa görünmeden bekler (üst üste ya da yan yana doğmasın)
