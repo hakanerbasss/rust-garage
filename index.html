@@ -475,6 +475,7 @@ html body #anamenu .modlar2 h2{font-size:clamp(14px,4.6vmin,28px)!important}
 html body #anamenu .skorlar{background:#0006!important;font-size:clamp(10px,2.8vmin,14px)!important;padding:4px 16px!important;gap:16px!important}
 html body #anamenu button.am-geri{min-height:0!important;height:clamp(30px,9vmin,46px)!important;font-size:clamp(11px,3vmin,16px)!important;background:#0d162c5c!important;border:1px solid #ffffff4d!important;border-radius:999px!important;box-shadow:none!important}
 html body #menu .dbtn,html body #menu .mbuyuk{min-height:0!important;padding-top:1.9vmin!important;padding-bottom:1.9vmin!important;font-size:clamp(12px,3.4vmin,19px)!important;box-shadow:none!important;opacity:.9}
+html body #anamenu .apara{position:fixed;top:8px;right:10px;font:italic 900 clamp(13px,4.4vmin,22px) system-ui;color:#6ef08a;background:#0b0d1299;border-radius:20px;padding:3px 13px;pointer-events:none;z-index:3}
 </style>
 </head>
 <body><div id="splash"><style>
@@ -2160,7 +2161,7 @@ const GJANT=[['cift',5,'gumus',0],['tek',5,'krom',0],['y',5,'antrasit',0],['turb
 const GBOYA=[['kirmizi',0],['mavi',0],['beyaz',0],['siyah',750],['sari',750],['yesil',750],['turuncu',1000],['mor',1500]];
 function galOku(){let g={};try{g=JSON.parse(localStorage.getItem('teker-galeri'))||{}}catch{}return Object.assign({sahip:{kirlangic:1},secili:'kirlangic',ayar:{},yuk:{},boya:{},jant:{},odul:{}},g)}
 function galYaz(g){try{localStorage.setItem('teker-galeri',JSON.stringify(g))}catch{}}
-const paraYaz=()=>{try{localStorage.setItem('teker-para',para)}catch{}ustBilgi()};
+const paraYaz=()=>{try{localStorage.setItem('teker-para',para)}catch{}ustBilgi();for(const e of document.querySelectorAll('.apara,#gal .gpara'))e.textContent=pb()+para.toLocaleString('tr')};
 const sYaz=()=>{try{localStorage.setItem('teker1',JSON.stringify(S))}catch{}};
 const YRENK={guc:['#ff5a36','GÜÇ'],man:['#35d05a','MANEVRA'],fren:['#27c4ff','FREN']};
 const galDeger=(a,k,g=galOku())=>Math.round(a[k]*(1+.05*(g.yuk[a.id]?.[k]||0)));
@@ -2254,7 +2255,7 @@ function isit(){if(!TRAFIK)return;const l=[];for(const q of TRAFIK){q.sl.visible
 function anaMenuKur(){setTimeout(()=>{if(mode!=='showroom')setMode('showroom')},0);const m=document.createElement('div');m.id='anamenu';document.body.append(m);
  const d=document.createElement('button');d.id='anad';d.type='button';d.textContent='‹ ANA MENÜ';document.getElementById('stage').append(d);
  const dugme=(ust,cls,ic,is)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=ic;b.onclick=()=>{sesKur();AC?.resume();is()};ust.append(b);return b};
- const ciz=sayfa=>{if(kart)kartKapat();ayrik=false;if(mode!=='showroom'||odak){odak=null;setMode('showroom')}m.innerHTML='<h1><span>RUST</span>GARAGE<small>MANAGER</small></h1><div></div>';m.querySelector('.kose')?.remove();m.dataset.sayfa=sayfa||0;const k=m.lastChild;m.style.display='flex';document.body.classList.add('am');requestAnimationFrame(size);
+ const ciz=sayfa=>{if(kart)kartKapat();ayrik=false;if(mode!=='showroom'||odak){odak=null;setMode('showroom')}m.innerHTML=`<b class="apara">${pb()}${para.toLocaleString('tr')}</b><h1><span>RUST</span>GARAGE<small>MANAGER</small></h1><div></div>`;m.querySelector('.kose')?.remove();m.dataset.sayfa=sayfa||0;const k=m.lastChild;m.style.display='flex';document.body.classList.add('am');requestAnimationFrame(size);
   setTimeout(()=>{if(m.style.display!=='none')vitrinBasla()},250);
   if(!sayfa){k.className='ana';dugme(k,'am-yaris',ikm('devam')+'OYNA',()=>ciz(1));dugme(k,'am-garaj',ikm('garaj')+'GARAJ',()=>{m.style.display='none';document.body.classList.remove('am');requestAnimationFrame(size);if(mode!=='showroom')setMode('showroom');if(vitrin)testGit('salon');galAc()});dugme(k,'am-garaj',ikm('ayar')+'AYARLAR',()=>{document.body.dataset.menu=1;menuAyar=true;digerAcik=false;menuCiz()});
    const kose=document.createElement('div');kose.className='kose';m.append(kose);const ks=(ik,ad,is)=>{const b=dugme(kose,'am-kose',ikm(ik)+'<small>'+ad+'</small>',is)};ks('hediye','Hediye',()=>galPencere('hediye'));ks('kupa','Rekorlar',()=>ciz(2));ks('cikis','Çıkış',ayril)}
