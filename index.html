@@ -1036,9 +1036,7 @@ function eklemYuvarla(g){const b=[];g.traverse(o=>{const q=o.geometry?.parameter
 function aynaKir(ayna){const pasli=!temiz('kaporta'),kirli=!temiz('cam'),renk=BC[S.mrenk]?.[1]||'#888';
  const doku=tuval(512,180,(x,rnd)=>{x.clearRect(0,0,512,180);const leke=(n,px,py,rx,ry,renkler,a)=>{for(let i=0;i<n;i++){x.globalAlpha=a*(.4+rnd()*.6);x.fillStyle=renkler[i%renkler.length];x.beginPath();x.ellipse(px+rnd()*rx,py+rnd()*ry,2+rnd()*16,2+rnd()*9,rnd()*3,0,TAU);x.fill()}};
   if(kirli){x.globalAlpha=.24;x.fillStyle='#9a8562';x.fillRect(0,0,512,180);leke(170,0,80,512,100,['#7a6142','#a8926c'],.45);leke(70,0,0,512,180,['#6d5636'],.25);x.globalAlpha=.35;x.strokeStyle='#d8ccb0';x.lineWidth=2;for(let i=0;i<5;i++){const a=rnd()*512,b=rnd()*180;x.beginPath();x.moveTo(a,b);x.lineTo(a+rnd()*90-45,b+rnd()*70-35);x.stroke()}}
-  const cerceve=()=>{x.beginPath();x.rect(0,0,512,180);x.moveTo(70,22);x.quadraticCurveTo(46,24,40,50);x.lineTo(26,140);x.quadraticCurveTo(28,158,52,158);x.lineTo(460,158);x.quadraticCurveTo(486,156,486,140);x.lineTo(472,50);x.quadraticCurveTo(466,24,442,22);x.closePath()};
-  x.globalAlpha=1;x.fillStyle=renk;cerceve();x.fill('evenodd');x.save();cerceve();x.clip('evenodd');x.globalAlpha=.4;x.fillStyle='#000';x.fillRect(0,0,512,180);if(pasli){leke(260,0,0,512,180,['#7a3b14','#a4541c','#4a220c','#c07a34'],.95);leke(60,0,150,512,30,['#3a1c0a'],1)}x.restore();
-  x.globalAlpha=1;x.strokeStyle='#0c0d10';x.lineWidth=9;x.beginPath();x.moveTo(70,22);x.quadraticCurveTo(46,24,40,50);x.lineTo(26,140);x.quadraticCurveTo(28,158,52,158);x.lineTo(460,158);x.quadraticCurveTo(486,156,486,140);x.lineTo(472,50);x.quadraticCurveTo(466,24,442,22);x.closePath();x.stroke()});
+  if(pasli){for(let k=0;k<4;k++){const sol=k%2?442:0,ust=k<2?0:140;leke(34,sol,ust,70,40,['#7a3b14','#a4541c','#4a220c','#c07a34'],.9)}leke(70,0,158,512,22,['#7a3b14','#4a220c'],.75);leke(30,0,0,512,14,['#7a3b14','#a4541c'],.6)}});
  const o=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:doku,transparent:true,depthWrite:false,toneMapped:false}));o.position.z=.6;o.raycast=()=>{};ayna.add(o)}
 function aynaYap(g){if(S.kap==='yok'||S.ayna==='yok')return;const{K,ust}=kpOlc(),yb=ust(0),w=kpEn(K.xa-60);
  const boyaK=new THREE.MeshPhysicalMaterial({color:BC[S.krenk][1],metalness:.35,roughness:.32,clearcoat:1,side:THREE.DoubleSide}),siyah=boya('#141519',.6,.2),camY=()=>new THREE.MeshStandardMaterial({color:'#dfe8f2',metalness:1,roughness:.04});
@@ -1051,7 +1049,7 @@ function aynaYap(g){if(S.kap==='yok'||S.ayna==='yok')return;const{K,ust}=kpOlc()
   cam3(new THREE.CircleGeometry(1,40),camY(),s,ay,[108,69,1]).position.x=-4});
  // iç dikiz aynası: tavana saplı
  const d=new THREE.Group();d.position.set(K.x1-55,K.H-85,-40);d.rotation.y=-.2;g.add(d);boru(d,[15,119,0],[3,45,0],9,siyah);d.userData.y0=K.H-85;
- mesh(yuvarlak(330,130,26,30),siyah,d).rotation.y=-Math.PI/2;const ic=cam3(new THREE.PlaneGeometry(1,1),camY(),0,d,[300,105,1]);ic.position.x=-24;d.userData.icAyna=1;aynaKir(ic);menteseKur(g)}
+ mesh(yuvarlak(314,117,22,30),siyah,d).rotation.y=-Math.PI/2;const ic=cam3(new THREE.PlaneGeometry(1,1),camY(),0,d,[300,105,1]);ic.position.x=-24;d.userData.icAyna=1;aynaKir(ic);menteseKur(g)}
 // ---- koltuklar: koltukYap(g,h,x,z) ile istenen yere konur (2 ve 4 koltuklu dizilim için) ----
 const KOLRENK={siyah:'#23252b',kahve:'#5a3a26',kirmizi:'#8c1d18',mavi:'#1c3f73',bej:'#b9a580',gri:'#6a6e76'};
 function kumasMat(){const m=new THREE.MeshStandardMaterial({color:KOLRENK[S.koltukRenk]||KOLRENK.siyah,roughness:S.koltukTip==='klasik'?.5:.88,metalness:0});
