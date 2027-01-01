@@ -267,6 +267,9 @@ body:not([data-joy='1']) #app #stage #surus #solb .ikw,body:not([data-joy='1']) 
 @keyframes cevir{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 #yancevir b{font-size:22px;font-style:italic}#yancevir button{min-width:220px;min-height:52px;border:0;border-radius:14px;background:#ff7a1a;color:#111;font-weight:900;font-size:17px}#yancevir button.ikinci{background:#2c3446;color:#fff;min-height:40px;font-size:14px;font-weight:700}
 @media(orientation:portrait) and (pointer:coarse){body:not([data-dik='1']) #yancevir{display:flex}}
+body[data-sadehud='1'] #app #stage #hud,body[data-sadehud='1'] #app #stage #yol,body[data-sadehud='1'] #app #stage #kamad:empty{display:none!important}
+#trhud{position:absolute;right:12px;top:104px;display:none;pointer-events:none;text-align:right;color:#fff;text-shadow:0 2px 4px #000c}body[data-sadehud='1'] #trhud{display:block}
+#trhud p{margin:0 0 8px}#trhud small{display:block;font-size:10px;font-weight:900;letter-spacing:2px;color:#ff9a3a}#trhud b{font-size:28px;font-style:italic;font-weight:900;font-variant-numeric:tabular-nums}#trhud i{font-size:11px;margin-left:3px}
 </style>
 </head>
 <body><div id="splash"><style>
@@ -1507,7 +1510,7 @@ function trafikKur(g){const std=(c,r=.5,mt=.2)=>new THREE.MeshStandardMaterial({
    hatch:[[[-1880,420],[1950,420],[2000,640,1940,790],[1350,940,800,970],[-1900,1010],[-1980,700,-1880,420]],[[-1860,970],[-1650,1450,-1250,1500],[150,1500],[520,1430,960,960]],[[-1600,1450],[-1240,1520],[150,1520],[430,1460],[150,1470],[-1240,1470]]],
    suv:[[[-2150,460],[2200,460],[2240,760,2180,960],[1450,1110,1000,1130],[-2180,1170],[-2240,800,-2150,460]],[[-2150,1130],[-2050,1760,-1750,1790],[350,1790],[700,1700,1130,1120]],[[-2000,1740],[-1720,1820],[350,1820],[620,1740],[350,1750],[-1720,1750]]]};
  const SIRA=['sedan','kamyon','suv','hatch','sedan'];
- puan=0;gecis=0;seri=0;serVz=0;geriSay=3.2;kazaT=0;kazaDon=0;kazaOldu=false;yakinN=0;hizliT=0;TRAFIK=SIRA.map((tip,i)=>{const a=new THREE.Group(),kamyon=tip==='kamyon',boya=std(RENK[i%RENK.length],.28,.55);g.add(a);
+ puan=0;gecis=0;seri=0;serVz=0;geriSay=3.2;kazaT=0;kazaDon=0;kazaOldu=false;yakinN=0;hizliT=0;TRAFIK=SIRA.map((tip,i)=>{const a=new THREE.Group(),kamyon=tip==='kamyon',boya=std(RENK[i%RENK.length],.28,.55);g.add(a);{const s=golgeYap(kamyon?7400:5200,kamyon?3000:2400);s.position.set(-150,14,90);a.add(s)}
   if(kamyon){kutu(a,4400,2150,2080,kasa,-850,1780);for(let k=0;k<9;k++)kutu(a,40,2080,2100,plaka,-2800+k*490,1780);
    profil([[1500,560],[3150,560],[3180,1300],[3150,1900,2900,2250],[2700,2420,2400,2420],[1500,2420]],2050,120,boya,a);kutu(a,60,700,1750,cam2,3190,1800);kutu(a,1000,600,2120,cam2,2380,1830);kutu(a,6100,260,1500,plastik,0,560);
    for(const x of[-2300,-1500,2350])for(const s of[-1,1])teker(a,x,s*900);kutu(a,90,200,2100,plastik,-3080,650);for(const s of[-1,1]){kutu(a,40,150,330,stop,-3130,650,s*760);kutu(a,40,200,320,far,3195,900,s*700)}kutu(a,40,150,520,plaka,-3135,650)}
@@ -1812,8 +1815,8 @@ function parcaHareket(dt){const calis=TEMA[tema].yol||tekerDon;if(!calis)return 
  for(const o of donenler)o.rotation.x+=dt*w;if(devirIbre){const a=Math.PI*1.25-Math.min(1,(w-7)/34)*Math.PI*1.35;devirIbre.rotation.z+=(a-devirIbre.rotation.z)*Math.min(1,dt*6)}return true}
 function suspansiyonKare(dt){const c=Math.cos(surus.yon),s=Math.sin(surus.yon),h=tumTekerler.map(({w})=>{const lx=w.position.x,lz=w.position.z;return{w,lx,lz,h:yerYuk(surus.x+lx*c+lz*s,surus.z-lx*s+lz*c)}});
  const ort=f=>{const l=h.filter(f);return l.reduce((a,b)=>a+b.h,0)/(l.length||1)},H=ort(()=>true),egim=Math.atan2(ort(q=>q.lx>0)-ort(q=>q.lx<0),2*DINGIL)*.8,yat=Math.atan2(ort(q=>q.lz>0)-ort(q=>q.lz<0),2*IZ)*.8;
- salinim+=dt*30;sarsinti*=Math.max(0,1-dt*3);const titre=(Math.abs(surus.hiz)>100?Math.sin(salinim)*3:0)+(Math.random()-.5)*(sarsinti+disTeker*14*(Math.abs(surus.hiz)>600));govdeY+=(H+titre*AYAR.sars-govdeY)*Math.min(1,dt*AYAR.yay);
- araba.position.y=govdeY;araba.rotation.order='YXZ';araba.rotation.z+=(egim-araba.rotation.z)*Math.min(1,dt*8);const vn=surus.hiz/25000,yanal=Math.max(-1,Math.min(1,Math.tan(dirAci)*vn*Math.abs(vn)*2.2));yatis+=(yanal*.11*AYAR.yatis-yatis)*Math.min(1,dt*AYAR.yay);dirYumus+=(((gaz<0&&surus.hiz>0)?-.05:(gaz>0&&surus.hiz<VITES[vites-1]*.9)?.025:0)*AYAR.yatis-dirYumus)*Math.min(1,dt*AYAR.yay);
+ salinim+=dt*30;sarsinti*=Math.max(0,1-dt*3);const titre=(Math.abs(surus.hiz)>100?Math.sin(salinim)*3:0)+(Math.random()-.5)*(sarsinti+disTeker*14*(Math.abs(surus.hiz)>600));govdeY+=(H+titre*AYAR.sars*(tema==='asfalt'?.2:1)-govdeY)*Math.min(1,dt*AYAR.yay);
+ araba.position.y=govdeY;araba.rotation.order='YXZ';araba.rotation.z+=(egim-araba.rotation.z)*Math.min(1,dt*8);const vn=surus.hiz/25000,yanal=Math.max(-1,Math.min(1,Math.tan(dirAci)*vn*Math.abs(vn)*2.2));yatis+=(yanal*(tema==='asfalt'?.05:.11)*AYAR.yatis-yatis)*Math.min(1,dt*AYAR.yay);dirYumus+=(((gaz<0&&surus.hiz>0)?-.05:(gaz>0&&surus.hiz<VITES[vites-1]*.9)?.025:0)*AYAR.yatis-dirYumus)*Math.min(1,dt*AYAR.yay);
  araba.rotation.x+=(-yat+yatis-araba.rotation.x)*Math.min(1,dt*8);araba.rotation.z+=dirYumus*Math.min(1,dt*8);
  {const ivme=(govdeY-sonG)/Math.max(.001,dt);sonG=govdeY;kafa.v+=(-kafa.y*130-kafa.v*11*AYAR.sonum-ivme*9*AYAR.sars)*dt;kafa.y=Math.max(-90,Math.min(90,kafa.y+kafa.v*dt))}
  for(const q of h){const bek=govdeY+Math.tan(araba.rotation.z)*q.lx-Math.tan(araba.rotation.x)*q.lz,dy=Math.max(-150*AYAR.yol,Math.min(150*AYAR.yol,q.h-bek));q.w.userData.ty??=q.w.position.y;q.w.position.y=q.w.userData.ty+dy;
@@ -1912,6 +1915,9 @@ function hisKare(dt){const yol=mode==='showroom'&&TEMA[tema].yol&&araba,v=yol&&!
  if(carpT>0){carpT=Math.max(0,carpT-dt);const k=carpT*22;canvas.style.transform=carpT?`translate(${(Math.random()-.5)*k}px,${(Math.random()-.5)*k}px) scale(1.04)`:'';document.getElementById('carpflas').style.opacity=(carpT*1.6).toFixed(2)}
  return d}
 let otoSin='',otoSinT=0,yagmur=localStorage.getItem('teker-yagmur')==='1',sonIslak=false;
+function sadeKare(yol){const ac=!!yol&&tema==='asfalt'&&!otur;if((document.body.dataset.sadehud==='1')!==ac)document.body.dataset.sadehud=ac?'1':'';let e=document.getElementById('trhud');if(!ac){return}
+ if(!e){e=document.createElement('div');e.id='trhud';e.innerHTML='<p><small>HIZ</small><b></b><i>km/s</i></p><p><small>MESAFE</small><b></b><i>km</i></p>';document.getElementById('stage').append(e)}
+ const b=e.querySelectorAll('b'),h=String(Math.round(Math.abs(surus.hiz)*.0036)),m=km.toFixed(2).replace('.',',');if(b[0].textContent!==h)b[0].textContent=h;if(b[1].textContent!==m)b[1].textContent=m}
 function otoKare(dt,yol){const islak=!!yol&&yagmur;let e=document.getElementById('yagmur');if(!e&&islak){e=document.createElement('div');e.id='yagmur';canvas.after(e)}if(e)e.style.display=islak&&!otur?'block':islak?'block':'none';
  if(!yol){sonIslak=false;return}
  if(islak!==sonIslak){sonIslak=islak;silecek=islak&&S.silecek!=='yok'&&S.aku!=='yok';dirty=3}
@@ -1919,20 +1925,23 @@ function otoKare(dt,yol){const islak=!!yol&&yagmur;let e=document.getElementById
   if(yon&&sinyal!=='dort'){if(sinyal!==yon){sinyal=yon;lambaSon='';lambaYaz()}otoSin=yon;otoSinT=1}
   else if(otoSin&&(otoSinT-=dt)<=0){if(sinyal===otoSin){sinyal=0;lambaSon='';lambaYaz()}otoSin=''}}
  if(geceN>.45&&!farM&&S.far!=='yok'&&S.aku!=='yok'&&S.kap!=='yok'){farM=1;pilotFar=true;lambaSon='';lambaYaz()}else if(geceN<.3&&pilotFar&&farM){farM=0;pilotFar=false;lambaSon='';lambaYaz()}}
+let golgeDoku=null,golgem=null;
+function golgeYap(l,w){golgeDoku??=tuval(128,64,x=>{x.filter='blur(9px)';x.fillStyle='#000';x.beginPath();x.roundRect(16,14,96,36,14);x.fill()});const m=new THREE.Mesh(new THREE.PlaneGeometry(l,w).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:golgeDoku,transparent:true,opacity:.6,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}));m.raycast=()=>{};return m}
+function golgeKare(){const ac=mode==='showroom'&&tema==='asfalt'&&araba&&!otur;if(!golgem){if(!ac)return;golgem=golgeYap(50,25);scene.add(golgem)}golgem.visible=!!ac;if(ac){golgem.position.set(araba.position.x*.01-1.5,.1,araba.position.z*.01+1);golgem.rotation.y=araba.rotation.y}}
 function carpmaHissi(){carpT=.5;navigator.vibrate?.([140,40,60])}
-function surusKare(dt){const hisD=hisKare(Math.min(dt,.1));isinKare();{const y=document.getElementById('yagmur');if(y&&mode!=='showroom')y.style.display='none'}if(mode!=='showroom')return hisD;let degisti=padKare(dt),degisti0=false;
+function surusKare(dt){const hisD=hisKare(Math.min(dt,.1));if(mode!=='showroom'&&document.body.dataset.sadehud)document.body.dataset.sadehud='';isinKare();golgeKare();{const y=document.getElementById('yagmur');if(y&&mode!=='showroom')y.style.display='none'}if(mode!=='showroom')return hisD;let degisti=padKare(dt),degisti0=false;
  if(document.body.dataset.yol&&document.body.dataset.menu){motorSes?.gg.gain.setTargetAtTime(0,AC.currentTime,.05);return degisti}
  for(const o of pedallar){const k=o.userData.pedal,a=k==='el'?(elF?.55:0):-.3*(k==='gaz'?(gaz>0?1:0):k==='fren'?(pedal<0?1:0):(debr?1:0));if(o.rotation.z!==a){o.rotation.z=a;degisti=true}}
  for(const m of dugmeM){const k=m.userData.dugme,on=k==='far'?farM>0:k==='sil'?silecek:k==='radyo'?kanal>0:sinyal===k,c=on?0x6dff8e:0xffffff;if(m.color.getHex()!==c){m.color.setHex(c);degisti=true}}
  if(simitNesne)simitNesne.rotation.z=-dirAci*2.2;{const g=document.getElementById('dg');if(g)g.style.transform=`rotate(${-dirAci*220}deg)`}if(ibre){const a=Math.PI*1.25-Math.min(1,Math.abs(surus.hiz)/50000)*Math.PI*1.5;if(Math.abs(ibre.rotation.z-a)>.001){ibre.rotation.z=a;degisti0=true}}
  for(const{w,taban}of onTekerler){const h=taban+dirAci*(TEMA[tema].yol?.9:.5);if(w.rotation.y!==h){w.rotation.y=h;degisti=true;takimKoy?.(dirAci*(TEMA[tema].yol?.9:.5))}}
- const yol=TEMA[tema].yol&&araba;if(parcaHareket(dt))degisti=true;otoKare(Math.min(dt,.1),yol);
+ const yol=TEMA[tema].yol&&araba;if(parcaHareket(dt))degisti=true;otoKare(Math.min(dt,.1),yol);sadeKare(yol);
  if(yol){AYAR=surusAyar();if(!(padElle&&padVar)||otoPilot){bos=false;otoVites(5)}if(otoPilot&&bekle){pilot();if(surus.hiz>300)gaz=-1;else{gaz=0;surus.hiz=0}}else if(otoPilot){pilot();gaz=pedal||Math.min(1,Math.min(engelOnde()?3000:1e9,pilotHiz/.0036)/(VITES[vites-1]*AYAR.hizx))}else{if(pedal<0&&sabitHiz!=null){sabitHiz=null;sabitYaz()}gaz=pedal||(sabitHiz!=null?Math.min(1,sabitHiz/(VITES[vites-1]*AYAR.hizx)):surum==='basit'||otoGaz?1:0);if(!egim||joy){if(joy){dirAci+=(-joy*.48-dirAci)*Math.min(1,dt*AYAR.dir*.6)}else{const h=-yan*.46,don2=yan&&Math.abs(h)>Math.abs(dirAci)&&h*dirAci>=0,hiz2=don2?(AYAR.dir>8?.75:.55)*AYAR.kre:1.8;dirAci+=Math.max(-hiz2*dt,Math.min(hiz2*dt,h-dirAci))}}}sureKare(dt);if(((debr||bos)&&gaz>0)||elF)gaz=0;if(bitti){gaz=surus.hiz>500?-1:0}yolHissi(dt);driftKare(dt);savur(dt);hayvanKare(dt);suspansiyonKare(dt);yakitYaz();degisti=true}
  if(S.aku==='yok'&&(farM||sinyal||silecek)){farM=0;sinyal=0;silecek=false;lambaSon='';lambaYaz()}
  if(dumanKare(Math.min(dt,.1)))degisti=true;
  if(geceKare(Math.min(dt,.1),!!yol))degisti=true;
  if(lambaKare())degisti=true;if(efektKare(dt))degisti=true;if(parcaKare(dt))degisti=true;
- if(yol){const tavan=VITES[vites-1]*AYAR.hizx,g2=tersV&&gaz>0?-gaz:gaz,hedef=g2>0?tavan*g2:g2<0?5500*g2:0,once=surus.yon;let ivme=gaz?IVME[vites-1]:2600;if(gaz>0&&vites>1&&surus.hiz<VITES[vites-2]*.55)ivme*=.6;if(gaz>0&&tema==='asfalt')ivme*=1.5;if(gaz>0)ivme*=(.75+.25*AYAR.tutus)*AYAR.agir*AYAR.guc;if(Math.abs(hedef)<Math.abs(surus.hiz))ivme=gaz<0&&surus.hiz>0?28000*AYAR.fren*AYAR.tutus*(Math.abs(drift)>.1?.6:1):4000;
+ if(yol){const tavan=VITES[vites-1]*AYAR.hizx,g2=tersV&&gaz>0?-gaz:gaz,hedef=g2>0?tavan*g2:g2<0?5500*g2:0,once=surus.yon;let ivme=gaz?IVME[vites-1]:2600;if(gaz>0&&vites>1&&surus.hiz<VITES[vites-2]*.55)ivme*=.6;if(gaz>0&&tema==='asfalt')ivme*=1.5;if(gaz>0)ivme*=(.75+.25*AYAR.tutus)*AYAR.agir*AYAR.guc;if(gaz>0&&tema==='asfalt')ivme=(7800*(1-Math.min(1,Math.abs(surus.hiz)/46000))+2200)*(.8+.2*AYAR.tutus)*AYAR.agir*AYAR.guc;if(Math.abs(hedef)<Math.abs(surus.hiz))ivme=gaz<0&&surus.hiz>0?28000*AYAR.fren*AYAR.tutus*(Math.abs(drift)>.1?.6:1):4000;
   if(elF)ivme=21000*AYAR.fren;
   surus.hiz+=Math.sign(hedef-surus.hiz)*Math.min(Math.abs(hedef-surus.hiz),dt*ivme);hizYaz();dunyaKaydir();if(tema==='asfalt'&&trafikKare(Math.min(dt,.1)))degisti=true;document.getElementById('hud').style.display='';
   if(surus.hiz){const d=surus.hiz*dt,eski=araba.position.clone(),aks=DINGIL,sapAc=dirAci*.9/(1+Math.abs(surus.hiz)/(13000*AYAR.tutus**2));
