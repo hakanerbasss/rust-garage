@@ -3017,14 +3017,11 @@ function sadeUI(sec){const sira=c=>{const d=document.createElement('div');d.clas
  if(odak){const r=sira('sar');r.append(btn('Kartı aç',false,()=>kartAc(odak)));if(odak==='teker')r.append(btn('Teker Dükkânı',false,()=>setMode('teker')));optsEl.append(r)}
  if(odak||isikModu){const n=document.createElement('p');n.className='not';n.textContent=L(isikModu?'Parmağını sürükle: ışık döner, yaklaşır, uzaklaşır.':odak==='teker'?'Dükkânda seçtiğin teker burada.':PARCA[odak].not);optsEl.append(n)}
  const alt=sira('altbar');
- if(ucNokta){const m=sira('menu3'),kapat=()=>{ucNokta=false};
-  m.append(btn(otur?'Koltuktan kalk':'Koltuğa otur',otur,()=>{kapat();if(!otur){odak=null}oturAyarla(!otur);showroomUI()}),
-   btn('Işığı taşı',isikModu,()=>{kapat();isikModu=!isikModu;ctl.enabled=!isikModu;if(isikModu){donuyor=false;spinUI()}showroomUI()}));alt.append(m)}
+ {const m=sira('menu3');m.append(btn(otur?'Koltuktan kalk':'İçeri otur',otur,()=>{if(!otur){odak=null}oturAyarla(!otur);showroomUI()}),
+   btn('Işığı taşı',isikModu,()=>{isikModu=!isikModu;ctl.enabled=!isikModu;if(isikModu){donuyor=false;spinUI()}showroomUI()}));alt.append(m)}
  {let pb=document.getElementById('patla');if(!pb){pb=document.createElement('button');pb.type='button';pb.id='patla';document.getElementById('stage').append(pb)}pb.textContent=ayrik?'🧩 Birleştir':'🧩 Parçala';pb.setAttribute('aria-pressed',ayrik);pb.onclick=()=>{ayrik=!ayrik;showroomUI();const a=ayrik;view();if(a)donuyor=!odak;spinUI()}}
  
- if(otur)alt.append(btn('Koltuktan kalk',true,()=>{oturAyarla(false);showroomUI()}));
- if(isikModu)alt.append(btn('✓',true,()=>{isikModu=false;ctl.enabled=true;showroomUI()}));
- const uc=btn('⋯',ucNokta,()=>{ucNokta=!ucNokta;showroomUI()});uc.className='uc';uc.setAttribute('aria-label','Menü');alt.append(uc);optsEl.append(alt);
+ optsEl.append(alt);
  bilgiEkle();document.getElementById('open').hidden=true;document.getElementById('title').textContent=L('SHOWROOM');document.getElementById('sum').textContent=ad();document.getElementById('stage').dataset.odak=odak||'';langUI()}
 function showroomUI(){setTimeout(acUI,0);tabsEl.textContent='';optsEl.textContent='';const yol=!!TEMA[tema].yol;document.body.dataset.sade=!yol&&!ayarlar&&!kart?1:'';if(ayarlar){ayarUI();document.getElementById('open').hidden=true;langUI();return}if(kart){kartUI();document.getElementById('open').hidden=true;document.getElementById('title').textContent='SHOWROOM';langUI();return}if(yol){ayarlar=false;odak=null;ayrik=false;isikModu=false;ctl.enabled=true;donuyor=false;spinUI()}const row=document.createElement('div');row.className='group sar';
  const sec=k=>{odak=k;donuyor=!k&&!otur;if(otur&&k)oturAyarla(false);spinUI();showroomUI();view()};
