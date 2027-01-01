@@ -372,6 +372,7 @@ body[data-cihaz=tablet] #kmsure span{font-size:30px}
 @media(orientation:portrait){#kmsure{top:70px}}
 #gal .renk{position:relative;overflow:visible;margin-bottom:17px}#gal .renk small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;background:#0b0d12e0;border-radius:6px;padding:1px 5px;color:#ffd21f;font:900 10px system-ui;text-shadow:none}
 #gal .jant small{white-space:nowrap;color:#ffd21f;font-size:10px}
+#gpen figure{background:#b9b3a6!important}#gpen figure svg{max-height:52px}
 </style>
 </head>
 <body><div id="splash"><style>
@@ -1054,7 +1055,7 @@ function takimYap(g,h,y,m){const celik=boya('#c2c7cf',.3,.95),kre=S.takim==='kre
 const SASAD=['Sağlamlık','Hafiflik','Tutunma','Yön tepkisi'],SASSEC=[['sasiTip','Şasi tipi',[['merdiven','Merdiven'],['boru','Boru kafes'],['guclu','Güçlendirilmiş']]],['takim','Ön takım',[['basit','Sade rot'],['kremayer','Kremayer']]]];
 const sasiPuan=()=>{const a={merdiven:[2,3,1],boru:[3,4,3],guclu:[5,2,4]}[S.sasiTip]||[2,3,1],kre=S.takim==='kremayer';return[SASAD,[a[0],a[1],Math.min(5,a[2]+(kre?1:0)),kre?4:1]]};
 // ---- kaporta: şasi ölçülerine göre; yeni tip = KAPTIP'e yeni profil ----
-const KAPTIP=[['hb','HB'],['sedan','Sedan'],['jip','Jip']];
+const KAPTIP=[['hb','HB'],['sedan','Sedan'],['jip','Jip'],['kamyonet','Kamyonet'],['minibus','Minibüs'],['karavan','Karavan'],['tir','Tır']];
 // her tip tek profil: tavan (x1 ön, x0 arka, H, Wr), cam tabanları (xa ön, xr arka), yan cam sonu (cb alt, ct üst), B direği (bx)
 const KP={
  hb:{H:1470,Wr:640,x1:80,x0:-1270,xa:480,xr:-1540,cb:-1120,ct:-1085,bx:-470,taban:250,ark:405,lip:[-1300,1478],kanat:[-1660,1285,-1545],
@@ -1063,6 +1064,11 @@ const KP={
   ust:[[-1660,850],[-1620,945],[-1360,955],[480,955],[640,950],[1200,928],[1430,872],[1575,770],[1630,640]]},
  jip:{H:1640,Wr:720,x1:130,x0:-1520,xa:480,xr:-1610,cb:-1250,ct:-1230,bx:-480,taban:330,ark:440,lip:[-1550,1650],kanat:[-1590,1790,-1430],
   ust:[[-1660,1000],[-1610,1030],[480,1030],[640,1015],[1200,975],[1460,920],[1590,810],[1630,660]]}};
+Object.assign(KP,{
+ kamyonet:{H:1660,Wr:680,x1:180,x0:-400,xa:560,xr:-450,cb:-200,ct:-190,bx:190,taban:330,ark:440,lip:[-1640,1000],kanat:[-1640,1300,-1540],ust:[[-1660,960],[-1610,1010],[560,1010],[720,1000],[1260,965],[1470,905],[1580,800],[1630,650]]},
+ minibus:{H:1950,Wr:760,x1:980,x0:-1570,xa:1340,xr:-1640,cb:-620,ct:-610,bx:200,taban:300,ark:430,lip:[-1580,1960],kanat:[-1600,2080,-1450],ust:[[-1660,1000],[-1610,1040],[1340,1040],[1480,930],[1580,800],[1630,650]]},
+ karavan:{H:2200,Wr:780,x1:1000,x0:-1600,xa:1340,xr:-1660,cb:-400,ct:-390,bx:300,taban:300,ark:430,lip:[-1600,2210],kanat:[-1620,2340,-1480],ust:[[-1660,1180],[-1610,1200],[1340,1150],[1480,980],[1580,820],[1630,650]]},
+ tir:{H:2350,Wr:780,x1:1420,x0:-560,xa:1560,xr:-640,cb:420,ct:430,bx:900,taban:420,ark:470,lip:[-1640,780],kanat:[-600,2500,-450],ust:[[-1660,700],[-700,720],[-640,1250],[1560,1250],[1600,900],[1630,660]]}});
 const kpAra=(k,x)=>{if(x<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(x<=k[i][0]){const[a,b]=k[i-1],[c,d]=k[i];return b+(d-b)*(x-a)/(c-a)}return k[k.length-1][1]};
 const kpEn=x=>kpAra([[-1660,780],[-1500,850],[1300,850],[1630,740]],x)+55*Math.exp(-(((Math.abs(x)-DINGIL)/300)**2));
 // çalışan lambalar: far 0 kapalı, 1 kısa, 2 uzun
@@ -1622,7 +1628,7 @@ function trafikKur(g){const std=(c,r=.5,mt=.2)=>new THREE.MeshStandardMaterial({
    suv:[[[-2150,460],[2200,460],[2240,760,2180,960],[1450,1110,1000,1130],[-2180,1170],[-2240,800,-2150,460]],[[-2150,1130],[-2050,1760,-1750,1790],[350,1790],[700,1700,1130,1120]],[[-2000,1740],[-1720,1820],[350,1820],[620,1740],[350,1750],[-1720,1750]]]};
  const SIRA=['sedan','kamyon','suv','hatch','sedan'];
  const x1on=tip=>TIP[tip][0][1][0],sinyalR=new THREE.MeshBasicMaterial({color:'#ffb020'}),parlak=new THREE.MeshBasicMaterial({color:'#fff2c0',transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
- enBas=enPuan;puan=0;gecis=0;seri=0;serVz=0;geriSay=3.2;kazaT=0;kazaDon=0;kazaOldu=false;kazaGeri=0;turSure=0;ekCan=S.ozel==='polis'?1:0;turO={km:0,gecis:0,yakin:0,kazanc:0,enHiz:0,yazildi:false,bitti:false};yakinN=0;hizliT=0;karsiT=0;karsiVar=false;TRAFIK=SIRA.map((tip,i)=>{const a=new THREE.Group(),kamyon=tip==='kamyon',boya=std(RENK[i%RENK.length],.28,.55);g.add(a);{const s=golgeYap(kamyon?7400:5200,kamyon?3000:2400);s.position.set(-150,14,90);a.add(s)}
+ enBas=enPuan;puan=0;gecis=0;seri=0;serVz=0;geriSay=3.2;kazaT=0;kazaDon=0;kazaOldu=false;kazaGeri=0;turSure=0;ekCan=S.ozel==='polis'||S.ozel==='tir'?1:0;turO={km:0,gecis:0,yakin:0,kazanc:0,enHiz:0,yazildi:false,bitti:false};yakinN=0;hizliT=0;karsiT=0;karsiVar=false;TRAFIK=SIRA.map((tip,i)=>{const a=new THREE.Group(),kamyon=tip==='kamyon',boya=std(RENK[i%RENK.length],.28,.55);g.add(a);{const s=golgeYap(kamyon?7400:5200,kamyon?3000:2400);s.position.set(-150,14,90);a.add(s)}
   if(kamyon){kutu(a,4400,2150,2080,kasa,-850,1780);for(let k=0;k<9;k++)kutu(a,40,2080,2100,plaka,-2800+k*490,1780);
    profil([[1500,560],[3150,560],[3180,1300],[3150,1900,2900,2250],[2700,2420,2400,2420],[1500,2420]],2050,120,boya,a);kutu(a,60,700,1750,cam2,3190,1800);kutu(a,1000,600,2120,cam2,2380,1830);kutu(a,6100,260,1500,plastik,0,560);
    for(const x of[-2300,-1500,2350])for(const s of[-1,1])teker(a,x,s*900);kutu(a,90,200,2100,plastik,-3080,650);for(const s of[-1,1]){kutu(a,40,150,330,stop,-3130,650,s*760);kutu(a,40,200,320,far,3195,900,s*700)}kutu(a,40,150,520,plaka,-3135,650)}
@@ -1869,13 +1875,17 @@ function kadran(k,v,ek,tavan){const[renk,ad]=YRENK[k],a=(x,r=38)=>{const q=Math.
  return`<figure><svg viewBox="0 0 100 62"><g stroke="#ffffff66" stroke-width="1.5">${cz}</g>${yay(0,100,'#ffffff1f',9)}${yay(v,tavan,renk+'55',9)}${yay(0,v,renk,9)}${yay(v,v+ek,'#ffe14a',9)}<line x1="${a(tavan,31)[0]}" y1="${a(tavan,31)[1]}" x2="${a(tavan,47)[0]}" y2="${a(tavan,47)[1]}" stroke="#fff" stroke-width="3"/><line x1="50" y1="50" x2="${nx}" y2="${ny}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="${renk}" stroke="#fff" stroke-width="2"/></svg><b style="color:${renk}">${v+ek}</b><figcaption>${ad} /${Math.max(tavan,v+ek)}</figcaption></figure>`}
 const ARABALAR=[
  {id:'kirlangic',ust:3,ad:'Kırlangıç',guc:25,man:20,fren:20,fiyat:0},
- {id:'serce',ust:3,ad:'Serçe',guc:28,man:24,fren:22,fiyat:1500,s:{kaptip:'sedan',krenk:'mavi',spoiler:'yok',stil:'tek',kol:5,renk:'gumus'}},
- {id:'keci',ust:4,ad:'Dağ Keçisi',guc:32,man:22,fren:26,fiyat:5750,s:{kaptip:'jip',krenk:'yesil',spoiler:'yok',stil:'y',kol:5,renk:'antrasit'}},
- {id:'kirpi',ust:5,ad:'Kirpi GT',guc:38,man:38,fren:34,fiyat:12000,s:{kaptip:'hb',krenk:'sari',spoiler:'lip',stil:'y',kol:6,renk:'siyah'}},
- {id:'akrep',ust:6,ad:'Akrep S',guc:46,man:52,fren:48,fiyat:28000,s:{kaptip:'sedan',krenk:'kirmizi',spoiler:'kanat',stil:'turbin',kol:5,renk:'krom'}},
- {id:'ayi',ust:7,ad:'Boz Ayı',guc:55,man:40,fren:52,fiyat:45000,s:{kaptip:'jip',krenk:'siyah',spoiler:'kanat',stil:'orgu',kol:6,renk:'altin'}},
- {id:'devriye',ust:8,ad:'Devriye',guc:60,man:60,fren:55,fiyat:95000,not:'Yolda 1 ek can verir',s:{kaptip:'sedan',krenk:'beyaz',spoiler:'lip',stil:'cift',kol:5,renk:'gumus',ozel:'polis'}},
- {id:'altin',ust:8,ad:'Altın Kanat',guc:52,man:56,fren:50,fiyat:0,kosul:5,s:{kaptip:'hb',krenk:'turuncu',spoiler:'kanat',stil:'turbin',kol:7,renk:'altin'}}];
+ {id:'serce',ust:3,ad:'Serçe',guc:28,man:24,fren:22,fiyat:1500,s:{kaptip:'sedan',krenk:'mavi',spoiler:'yok',stil:'tek',kol:5,renk:'gumus',ozel:''}},
+ {id:'katir',ust:3,ad:'Katır',guc:31,man:20,fren:25,fiyat:3500,s:{kaptip:'kamyonet',krenk:'beyaz',spoiler:'yok',stil:'cift',kol:6,renk:'antrasit',ozel:''}},
+ {id:'keci',ust:4,ad:'Dağ Keçisi',guc:34,man:24,fren:28,fiyat:5750,s:{kaptip:'jip',krenk:'yesil',spoiler:'yok',stil:'y',kol:5,renk:'antrasit',ozel:''}},
+ {id:'dolmus',ust:4,ad:'Dolmuş',guc:37,man:27,fren:32,fiyat:9000,s:{kaptip:'minibus',krenk:'sari',spoiler:'yok',stil:'tek',kol:6,renk:'gumus',ozel:''}},
+ {id:'kirpi',ust:5,ad:'Kirpi GT',guc:40,man:40,fren:36,fiyat:12000,s:{kaptip:'hb',krenk:'sari',spoiler:'lip',stil:'y',kol:6,renk:'siyah',ozel:''}},
+ {id:'gocebe',ust:5,ad:'Göçebe',guc:43,man:34,fren:42,fiyat:18000,s:{kaptip:'karavan',krenk:'beyaz',spoiler:'yok',stil:'orgu',kol:6,renk:'gumus',ozel:''}},
+ {id:'akrep',ust:6,ad:'Akrep S',guc:48,man:52,fren:48,fiyat:28000,s:{kaptip:'sedan',krenk:'kirmizi',spoiler:'kanat',stil:'turbin',kol:5,renk:'krom',ozel:''}},
+ {id:'ayi',ust:7,ad:'Boz Ayı',guc:55,man:44,fren:52,fiyat:45000,s:{kaptip:'jip',krenk:'siyah',spoiler:'kanat',stil:'orgu',kol:6,renk:'altin',ozel:''}},
+ {id:'reis',ust:7,ad:'Koca Reis',guc:60,man:40,fren:62,fiyat:70000,not:'Yolda 1 ek can verir',s:{kaptip:'tir',krenk:'mavi',spoiler:'kanat',stil:'cift',kol:6,renk:'krom',ozel:'tir'}},
+ {id:'devriye',ust:8,ad:'Devriye',guc:63,man:60,fren:56,fiyat:95000,not:'Yolda 1 ek can verir',s:{kaptip:'sedan',krenk:'beyaz',spoiler:'lip',stil:'cift',kol:5,renk:'gumus',ozel:'polis'}},
+ {id:'altin',ust:8,ad:'Altın Kanat',guc:54,man:58,fren:52,fiyat:0,kosul:5,s:{kaptip:'hb',krenk:'turuncu',spoiler:'kanat',stil:'turbin',kol:7,renk:'altin',ozel:''}}];
 const GJANT=[['cift',5,'gumus',0],['tek',5,'krom',0],['y',5,'antrasit',0],['turbin',5,'gumus',1000],['orgu',6,'altin',2000],['cift',6,'siyah',1500],['y',6,'bronz',2500],['tek',3,'kirmizi',3000]];
 const GBOYA=[['kirmizi',0],['mavi',0],['beyaz',0],['siyah',750],['sari',750],['yesil',750],['turuncu',1000],['mor',1500]];
 function galOku(){let g={};try{g=JSON.parse(localStorage.getItem('teker-galeri'))||{}}catch{}return Object.assign({sahip:{kirlangic:1},secili:'kirlangic',ayar:{},yuk:{},boya:{},jant:{},odul:{}},g)}
@@ -1933,7 +1943,7 @@ function bildirG(m){let e=document.getElementById('gbildir');if(!e){e=document.c
 const bugun=()=>new Date().toLocaleDateString('sv');
 function gunOku(){let g={};try{g=JSON.parse(localStorage.getItem('teker-gun'))||{}}catch{}return g.gun===bugun()?g:{gun:bugun(),tur:0,km:0,gecis:0,yakin:0,hediye:{},gorev:{}}}
 function gunYaz(g){try{localStorage.setItem('teker-gun',JSON.stringify(g))}catch{}}
-const GOREV=[['gecis',20,750,'20 araç geç'],['km',3,1000,'3 km yol yap'],['yakin',5,1000,'5 yakın geçiş yap']],HEDIYE=[500,1000,2000,3000],KODUL=[[3,2000],[5,0],[8,15000]];
+const GOREV=[['gecis',20,750,'20 araç geç'],['km',3,1000,'3 km yol yap'],['yakin',5,1000,'5 yakın geçiş yap']],HEDIYE=[500,1000,2000,3000],KODUL=[[3,2000],[5,0],[8,15000],[11,40000]];
 function galPencere(tur){document.getElementById('gpen')?.remove();const o=document.createElement('div');o.id='gpen';document.body.append(o);
  const ciz=()=>{const g=galOku(),n=gunOku();let ic='';
   if(tur==='hediye'){const s=new Date();s.setHours(24,0,0,0);const dk=Math.ceil((s-Date.now())/6e4);ic=`<h3>Günlük hediyeler</h3><div class="gh">${HEDIYE.map((p,i)=>{const al=n.hediye[i],acik=n.tur>=i;return`<button type="button" data-h="${i}" ${al||!acik?'disabled':''}><span>💵</span><b>${pb()}${p}</b><small>${al?'Alındı ✔':acik?'AL':i+' tur bitir'}</small></button>`}).join('')}</div><p>Yenilenmesine ${Math.floor(dk/60)} sa ${dk%60} dk</p>`}
@@ -2571,7 +2581,7 @@ let parcaT=0;
 function parcaEkranKare(dt){if(mode!=='parca'||!dims.oyna||!donuyor)return false;parcaT+=dt;dims.oyna(parcaT);return true}
 const CAMSEC=[['silecek','Silecek',[['var','Takılı'],['yok','Yok']]],['camtip','Cam filmi',[['seffaf','Şeffaf'],['fume','Füme'],['koyu','Koyu'],['yesil','Yeşil']]]],SPSEC=[['spoiler','Spoiler',[['yok','Yok'],['lip','Dudak'],['kanat','Yarış kanadı']]],['sprenk','Renk',[['govde','Kasa rengi'],['kirmizi','Kırmızı'],['mavi','Mavi'],['beyaz','Beyaz'],['siyah','Siyah'],['sari','Sarı'],['yesil','Yeşil']]],['spkap','Kaplama',[['parlak','Parlak'],['metalik','Metalik'],['mat','Mat'],['karbon','Karbon'],['krom','Krom']]]];
 const KOLSEC=[['yolcu','Ön yolcu',[['yok','Yok'],['var','Takılı']]],['arkaKoltuk','Arka koltuk',[['yok','Yok'],['var','Takılı']]],['koltukTip','Model',[['klasik','Klasik'],['konfor','Konfor'],['sport','Sport'],['yaris','Yarış']]],['koltukRenk','Renk',[['siyah','Siyah'],['kahve','Kahve'],['kirmizi','Kırmızı'],['mavi','Mavi'],['bej','Bej'],['gri','Gri']]]],LAMSEC=[['far','Far ve stop',[['var','Takılı'],['yok','Çıkar']]],['sinyal','Sinyal',[['var','Takılı'],['yok','Çıkar']]]];
-const KAPSEC=[['kkap','Boya',[['parlak','Parlak'],['metalik','Metalik'],['krom','Krom'],['mat','Mat']]],['onizg','Ön ızgara',[['klasik','Çubuklu'],['petek','Petek'],['dikey','Dikey']]],['arkaizg','Arka ızgara',[['yok','Yok'],['klasik','Çubuklu'],['petek','Petek'],['dikey','Dikey']]],['izgrenk','Izgara rengi',[['krom','Krom'],['metalik','Metalik'],['siyah','Siyah'],['kasa','Kasa rengi'],['kirmizi','Kırmızı'],['sari','Sarı']]],['acilir','Açılır kaput ve kapılar',[['var','Takılı'],['yok','Yok']]],['kaptip','Tip',[['hb','HB'],['sedan','Sedan'],['jip','Jip']]],['kap','Kasa',[['takili','Takılı'],['saydam','Saydam'],['yok','Çıkar']]],['krenk','Renk',[['kirmizi','Kırmızı'],['mavi','Mavi'],['beyaz','Beyaz'],['siyah','Siyah'],['sari','Sarı'],['yesil','Yeşil']]]];
+const KAPSEC=[['kkap','Boya',[['parlak','Parlak'],['metalik','Metalik'],['krom','Krom'],['mat','Mat']]],['onizg','Ön ızgara',[['klasik','Çubuklu'],['petek','Petek'],['dikey','Dikey']]],['arkaizg','Arka ızgara',[['yok','Yok'],['klasik','Çubuklu'],['petek','Petek'],['dikey','Dikey']]],['izgrenk','Izgara rengi',[['krom','Krom'],['metalik','Metalik'],['siyah','Siyah'],['kasa','Kasa rengi'],['kirmizi','Kırmızı'],['sari','Sarı']]],['acilir','Açılır kaput ve kapılar',[['var','Takılı'],['yok','Yok']]],['kaptip','Tip',[['hb','HB'],['sedan','Sedan'],['jip','Jip'],['kamyonet','Kamyonet'],['minibus','Minibüs'],['karavan','Karavan'],['tir','Tır']]],['kap','Kasa',[['takili','Takılı'],['saydam','Saydam'],['yok','Çıkar']]],['krenk','Renk',[['kirmizi','Kırmızı'],['mavi','Mavi'],['beyaz','Beyaz'],['siyah','Siyah'],['sari','Sarı'],['yesil','Yeşil']]]];
 function parcaUI(){tabsEl.textContent='';optsEl.textContent='';document.body.dataset.sade='';document.body.dataset.parca=1;const id=parcaId,el=(t2,c,m,ana=optsEl)=>{const e=document.createElement(t2);if(c)e.className=c;if(m!==undefined)e.textContent=m;ana.append(e);return e};
  const bas=el('div','group sar pbas');bas.append(btn('‹ Showroom',false,()=>setMode('showroom')));
  const temel=enDusuk(),sev=1+(KARTK[id]||[]).filter(x=>String(S[x])!==String(temel[x])).length,[adlar,puan]=kartPuan(id);
