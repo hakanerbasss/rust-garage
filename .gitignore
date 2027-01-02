@@ -1,0 +1,6 @@
+android/.gradle/
+android/app/build/
+*.jks
+*.keystore
+*.b64
+*service*account*.json

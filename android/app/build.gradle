@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+
+// Oyun dosyaları depo kökünden kopyalanır (tek kaynak)
+def oyun = tasks.register('oyunKopyala', Sync) {
+    from(rootProject.file('..')) { include 'index.html', 'amblem.png', 'three/**' }
+    into layout.buildDirectory.dir('oyun')
+}
+def anahtar = System.getenv('KEYSTORE_FILE')
+
+android {
+    namespace 'com.wizaicorp.rustgarage'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.wizaicorp.rustgarage'
+        minSdk 23
+        targetSdk 36
+        versionCode((System.getenv('VERSION_CODE') ?: '10') as int)
+        versionName '1.0.' + (System.getenv('VERSION_CODE') ?: '10')
+    }
+    signingConfigs {
+        if (anahtar) yukleme {
+            storeFile file(anahtar)
+            storePassword System.getenv('KEYSTORE_PASSWORD')
+            keyAlias 'upload'
+            keyPassword System.getenv('KEYSTORE_PASSWORD')
+        }
+    }
+    buildTypes { release { minifyEnabled false; if (anahtar) signingConfig signingConfigs.yukleme } }
+    sourceSets { main { assets.srcDirs = [layout.buildDirectory.dir('oyun').get().asFile] } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8; encoding 'UTF-8' }
+    lint { checkReleaseBuilds false }
+}
+tasks.named('preBuild') { dependsOn oyun }
