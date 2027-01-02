@@ -3146,7 +3146,7 @@ let kareOrt=16,kareSay=0;R.setAnimationLoop(ms=>{const kareBas=performance.now()
 {const b=document.getElementById('ses'),goster=()=>{b.textContent=sesAcik?'🔊':'🔇';b.setAttribute('aria-pressed',!sesAcik)};b.onclick=()=>{sesAcik=!sesAcik;localStorage.setItem('teker-ses',sesAcik?'1':'0');if(sesAcik){sesKur();AC?.resume()}else AC?.suspend();goster()};goster()}
 {const mn=document.getElementById('menu');document.body.append(mn)}
  document.getElementById('ayarlar').onclick=()=>{if(mode!=='showroom')setMode('showroom');if(kart)kartKapat();ayarlar=false;document.body.dataset.menu=1;menuAyar=true;menuCiz();document.getElementById('menu').scrollTop=0};
-window.__ses=()=>[AC?.state,typeof frenSesi];window.__ok=true;window.claude?.hot?.snapshot(()=>S);window.__pick=(k,v)=>{S[k]=v;build();ui()};window.__mode=setMode;window.__tab=id=>{tab=[...TABS,...FTABS,...STABS].find(t=>t.id===id);if(mode==='fren'){if(id==='fbal')acik=1;openUI();build()}ui();view(tab.view);cam.position.copy(goal.p);ctl.target.copy(goal.t);goal=null};
+window.__ses=()=>[AC?.state,typeof frenSesi];window.__ok=true;window.Uygulama?.hazir?.();window.claude?.hot?.snapshot(()=>S);window.__pick=(k,v)=>{S[k]=v;build();ui()};window.__mode=setMode;window.__tab=id=>{tab=[...TABS,...FTABS,...STABS].find(t=>t.id===id);if(mode==='fren'){if(id==='fbal')acik=1;openUI();build()}ui();view(tab.view);cam.position.copy(goal.p);ctl.target.copy(goal.t);goal=null};
 </script>
 <div id="yancevir"><i></i><b>Telefonu yan çevir</b><span>Oyun yatay oynanır</span><button type="button" id="yatayac">Tam ekran yatay aç</button><button type="button" class="ikinci" id="dikoyna">Dik devam et</button></div>
 <script>
