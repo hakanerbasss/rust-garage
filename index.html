@@ -515,6 +515,7 @@ html body #anamenu.bekle{background:#0b0d12!important}
 #anamenu .apara,#anamenu .mpara,#gal .gpara,.mekanlar .mpara{pointer-events:auto!important;cursor:pointer}
 html body #anamenu[data-sayfa='2']{background:#0d0f16f7!important;justify-content:center}
 html body #anamenu[data-sayfa='2'] h1{display:none}
+html body #anamenu #profil .skortablo{align-self:center;flex:none;margin:0!important;padding:9px 22px;border:0;border-radius:999px;background:#1f9e55;color:#fff;font:800 14px system-ui}
 html body #anamenu[data-sayfa='2'] #profil{max-height:80vh!important}
 html body #anamenu #profil .pkasa{display:flex!important;flex-direction:row!important;justify-content:center;align-items:baseline;gap:8px}
 html body .magaza{position:fixed;inset:0;z-index:90;background:#17181c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;color:#fff}
@@ -2360,11 +2361,12 @@ function parcaUcur(ad){const e=document.createElement('b');e.className='ucanp';e
 function turKaydet(son){if(vitrin||!TRAFIK||turO.bitti||(km<.01&&!gecis))return;{const y=km-(turO.odul||0);if(y>0){odulVer(y);turO.odul=km}}const kz=Math.round(km*KAZ.km+yakinN*KAZ.yakin+hizliT*KAZ.hiz+gecis*KAZ.gecis+karsiT*KAZ.karsi),p=profOku();para+=kz-turO.kazanc;
  {const g=gunOku();if(!turO.yazildi)g.tur++;g.km+=km-turO.km;g.gecis+=gecis-turO.gecis;g.yakin+=yakinN-turO.yakin;gunYaz(g)}
  if(!turO.yazildi){p.tur++;p.son=[{},...p.son].slice(0,6);turO.yazildi=true}
- p.km+=km-turO.km;p.gecis+=gecis-turO.gecis;p.yakin+=yakinN-turO.yakin;p.kazanc+=kz-turO.kazanc;p.enHiz=Math.max(p.enHiz,Math.round(turO.enHiz/277.77));{const a=zamanModu?'zaman':tema;p.rekor[a]=Math.max(p.rekor[a]||0,puan)}p.son[0]={p:puan,km:+km.toFixed(2),pist:TEMA[tema].yol?tema:pist,kz};
+ p.km+=km-turO.km;p.gecis+=gecis-turO.gecis;p.yakin+=yakinN-turO.yakin;p.kazanc+=kz-turO.kazanc;p.enHiz=Math.max(p.enHiz,Math.round(turO.enHiz/277.77));{const a=zamanModu?'zaman':tema;p.rekor[a]=Math.max(p.rekor[a]||0,puan);window.Oyunlar?.gonder(a,Math.round(p.rekor[a]))}p.son[0]={p:puan,km:+km.toFixed(2),pist:TEMA[tema].yol?tema:pist,kz};
  Object.assign(turO,{km,gecis,yakin:yakinN,kazanc:kz,bitti:!!son});profYaz(p);try{localStorage.setItem('teker-para',para);localStorage.setItem('teker-enpuan',enPuan)}catch{}ustBilgi()}
 addEventListener('pagehide',()=>turKaydet());document.addEventListener('visibilitychange',()=>{if(document.hidden)turKaydet()});
 function profSayfa(k){const p=profOku(),ist=(a,d)=>`<span><b>${d}</b><small>${a}</small></span>`,pistAd=i=>TEMA[i]?.ad||i;
  k.innerHTML=`<div id="profil"><input id="pad" maxlength="16" placeholder="Adını yaz"><div class="pkasa">Kasa <b>${pb()}${para}</b></div><div class="pist">${ist('EN İYİ PUAN',enPuan)}${ist('TUR',p.tur)}${ist('TOPLAM KM',p.km.toFixed(1))}${ist('GEÇİLEN ARAÇ',p.gecis)}${ist('YAKIN GEÇİŞ',p.yakin)}${ist('EN YÜKSEK HIZ',p.enHiz+' km/s')}</div>${p.son.length?'<h5>SON TURLAR</h5>'+p.son.map(s=>`<div class="psatir"><span>${pistAd(s.pist==='salon'?'asfalt':s.pist)}</span><span>${s.km} km</span><b>${s.p}</b><em>+${pb()}${s.kz}</em></div>`).join(''):'<p>Henüz tur yok.</p>'}</div>`;
+ if(window.Oyunlar){const b=document.createElement('button');b.type='button';b.className='skortablo';b.textContent='🏆 Skor tabloları';b.onclick=()=>{for(const[a,v]of Object.entries(profOku().rekor))Oyunlar.gonder(a,Math.round(v));Oyunlar.goster()};k.querySelector('.pkasa').after(b)}
  const i=k.querySelector('#pad');i.value=p.ad;i.oninput=()=>{const q=profOku();q.ad=i.value;profYaz(q)}}
 // ilk turda takılma olmasın: trafik görünmeden önce ekran kartına yüklenir
 function isit(){if(!TRAFIK)return;const l=[];for(const q of TRAFIK){q.sl.visible=q.sr.visible=true;q.a.traverse(o=>{if(o.isMesh){o.frustumCulled=false;l.push(o)}})}try{R.compile(scene,cam)}catch{}dirty=3;setTimeout(()=>l.forEach(o=>o.frustumCulled=true),700)}
