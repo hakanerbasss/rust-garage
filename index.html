@@ -510,6 +510,7 @@ html body #anamenu .modlar2 .skorlar{display:flex!important;flex-direction:row!i
 html body #anamenu .modlar2 .skorlar>span{flex:0 0 auto;width:min(30vmin,15vw);margin:0!important;padding:0!important;text-align:center;background:none!important}
 html body #anamenu .modlar2 .skorlar i{font-style:normal;display:inline-block;background:#0009;border-radius:999px;padding:3px 10px;white-space:nowrap}
 html body #anamenu .modlar2 .skorlar{font-size:clamp(11px,3vmin,16px)}
+#bitis .kodul{margin-top:6px;padding:7px 14px;border:1px solid #ffffff66;border-radius:999px;background:#1f9e55;color:#fff;font:italic 900 clamp(11px,3.2vmin,16px) system-ui}
 </style>
 </head>
 <body><div id="splash"><style>
@@ -1904,7 +1905,14 @@ function kazaBitir(){const b=document.getElementById('bitis');if(!b)return;const
  <div class="kdugme">${[['ev','Ana sayfa'],['garaj','Garaj'],['tekrar','Tekrar']].map(([k,a])=>`<button type="button">${ikm(k)}<small>${a}</small></button>`).join('')}</div>`;
  // sayaçlar sıfırdan yükselir
  {const bas=performance.now(),l=[...b.querySelectorAll('[data-say]')];const adim=()=>{const u=Math.min(1,(performance.now()-bas)/1100),k=1-(1-u)**3;for(const e of l)e.textContent=Math.round(+e.dataset.say*k);if(u<1)requestAnimationFrame(adim)};adim()}
- b.style.display='flex';const[t0,t1,t2]=b.querySelectorAll('button');t0.onclick=()=>anaCiz?.(0);t1.onclick=()=>{testGit('salon');galAc()};t2.onclick=()=>testGit(tema)}
+ b.style.display='flex';const[t0,t1,t2]=b.querySelectorAll('.kdugme button');t0.onclick=()=>reklamSonra(()=>anaCiz?.(0));t1.onclick=()=>reklamSonra(()=>{testGit('salon');galAc()});t2.onclick=()=>reklamSonra(()=>testGit(tema));
+ // ödüllü reklam: yalnız reklam köprüsü olan (Play) sürümde, isteğe bağlı, tur kazancını bir kez daha verir
+ if(kazanc>0&&window.Reklam?.odulHazir?.()){const o=document.createElement('button');o.type='button';o.className='kodul';o.textContent=`▶ Reklam izle: +${pb()}${kazanc}`;b.querySelector('.ktop').append(o);
+  o.onclick=()=>{o.disabled=true;window.__reklamOdul=v=>{window.__reklamOdul=null;if(!v){o.textContent='Reklam tamamlanmadı';return}para+=kazanc;paraYaz();o.textContent=`✓ +${pb()}${kazanc} eklendi`;const i=b.querySelector('.ktop i');if(i)i.textContent=`Kasa ${pb()}${para}`};window.Reklam.odul()}}}
+// geçiş reklamı yalnız sonuç ekranından çıkarken (kaç turda bir olacağına uygulama karar verir)
+let reklamBekleyen=null;
+window.__reklamBitti=()=>{const f=reklamBekleyen;reklamBekleyen=null;f?.()};
+function reklamSonra(f){if(reklamBekleyen)return;reklamBekleyen=f;if(!window.Reklam?.gecis?.())window.__reklamBitti()}
 function trafikKare(dt){if(!TRAFIK)return false;
  kivilcimKare(dt);
  if(zamanModu&&!bitti&&geriSay<=0&&!document.getElementById('tepepanel')&&(kalan-=dt)<=0){kalan=0;bitisBaslik='SÜRE DOLDU';bitti=true;kazaOldu=true;pedal=joy=yan=0;kazaBitir()}
