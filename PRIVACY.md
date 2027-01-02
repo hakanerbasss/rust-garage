@@ -5,7 +5,7 @@ Last updated: 2 January 2027
 Rust Garage: Highway ("the game") is developed by Wizaicorp. We do not run our own servers for the game and we do not collect your data ourselves.
 
 ## Data stored on your device
-Your progress, coins, cars, scores and settings are stored on your device. If you are signed in to Google Play Games, a copy is also saved to your Google account (Saved Games) so you can restore it on another device; uninstalling does not delete that copy.
+Your progress, coins, cars, scores, settings and the name you type on the Records screen are stored on your device. If you are signed in to Google Play Games, a copy is also saved to your Google account (Saved Games) so you can restore it on another device; uninstalling does not delete that copy.
 
 ## Services used by the game
 - **Google AdMob (ads):** may collect your advertising ID, IP address, device information, approximate location derived from the IP address, and ad interaction data to show and measure ads.
