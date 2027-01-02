@@ -2704,7 +2704,7 @@ function kamAd(){const e=document.getElementById('kamad');if(!e)return;e.textCon
 function kamKur(){if(trAcik){trAcik=false;cam.fov=30;cam.updateProjectionMatrix()}if(otur||!dims.araba||!araba)return;const h=surus.yon,a=araba.position.clone().multiplyScalar(.01),F=new THREE.Vector3(Math.cos(h),0,-Math.sin(h)),S2=new THREE.Vector3(Math.sin(h),0,Math.cos(h)),Y=YUKARI,
   k=Math.max(1,Math.min(2,.95/cam.aspect)),[f,s,y,tf]=[...[0,1].map(n=>{const q=KAMA[n],r=q.aci*Math.PI/180;return[-q.uzak*Math.cos(r),0,q.uzak*Math.sin(r),n?9:16*Math.max(0,Math.min(1,1-(q.aci-28)/25))]}),[0,76,18,0],[68,0,24,0]][kamG]||[-70,0,30,9];
  kamYon=h;goal=null;Object.assign(ctl,{minDistance:4,maxDistance:260,enablePan:false,maxPolarAngle:Math.PI*.495,autoRotate:false,enabled:true});
- if(kamG===4&&tumTekerler.length){const w=tumTekerler.find(q=>q.w.position.x>0&&q.w.position.z<0)?.w||tumTekerler[0].w;araba.updateMatrixWorld(true);const c=w.getWorldPosition(new THREE.Vector3());ctl.target.copy(c);cam.position.copy(c).addScaledVector(S2,-19).addScaledVector(F,9).addScaledVector(Y,4)}
+ if(kamG===4&&tumTekerler.length){const w=tumTekerler.find(q=>q.w.position.x>0&&q.w.position.z<0)?.w||tumTekerler[0].w;araba.updateMatrixWorld(true);const c=w.getWorldPosition(new THREE.Vector3());ctl.target.copy(c).addScaledVector(F,30).addScaledVector(S2,2);cam.position.copy(c).addScaledVector(S2,-10).addScaledVector(F,-19).addScaledVector(Y,6.5)}
  else{ctl.target.copy(a).addScaledVector(F,tf).addScaledVector(Y,3);cam.position.copy(a).addScaledVector(F,f*k).addScaledVector(S2,s*k).addScaledVector(Y,y*k)}
  cam.lookAt(ctl.target);dirty=3}
 let ibre=null,kart=null,kat=null,otur=false,bakX=0,bakY=0;
