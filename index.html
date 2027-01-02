@@ -403,7 +403,9 @@ html body #anamenu[data-sayfa='0']{background:linear-gradient(#05070ca0,#0000 40
 html body #anamenu div.ana{position:absolute;right:5vw;top:50%;transform:translateY(-50%);width:210px!important;flex-direction:column!important;gap:10px}
 html body #anamenu div.ana button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;font-size:20px;flex:none}#anamenu .ana svg{width:26px;height:26px}html body #anamenu div.ana .am-yaris{min-height:72px;font-size:28px}
 html body #anamenu div.kose{position:absolute;left:4vw;bottom:5vh;width:auto!important;flex-direction:row!important;gap:12px}html body #anamenu .am-kose{min-height:0;width:68px;padding:7px 2px 4px;display:flex;flex-direction:column;align-items:center;font-size:11px;background:#1d2438e0!important}#anamenu .am-kose svg{width:28px;height:28px}
-#anamenu[data-sayfa='0'] h1{align-self:flex-start;margin-left:2vw}
+#anamenu[data-sayfa='0'] h1{align-self:center;margin:0}
+html body #anamenu div.ana div.ikonlar{display:flex!important;flex-direction:row!important;justify-content:center!important;gap:12px!important;width:100%!important;margin:0!important}
+html body #anamenu[data-sayfa='0'] h1{font-size:clamp(24px,10vmin,60px)!important}
 @media(orientation:portrait){html body #anamenu div.ana{position:static;transform:none;margin-top:auto;margin-bottom:90px}}
 html body #anamenu div.modlar2{display:flex!important;flex-direction:column!important;align-items:center;gap:14px;width:min(820px,96vw)!important;margin:auto 0}
 #anamenu[data-sayfa='1'] h1{display:none}#anamenu[data-sayfa='1']{justify-content:center;background:#05070cd0}#anamenu .modlar2 h2{margin:0;font:italic 900 30px system-ui;letter-spacing:4px;color:#ffd23f;text-shadow:0 3px 0 #8a4b00,0 6px 14px #000}
@@ -2339,7 +2341,7 @@ function anaMenuKur(){setTimeout(()=>{if(mode!=='showroom')setMode('showroom')},
   // mod ekranı düz zeminli: arkada sahne kurmaya gerek yok. Diğerlerinde sahne aynı anda kurulur (ilk açılış hariç)
   if(sayfa!==1){if(anaHazir)vitrinBasla();else setTimeout(()=>{anaHazir=true;if(m.style.display!=='none'&&m.dataset.sayfa!=='1')vitrinBasla()},250)}
   if(!sayfa){k.className='ana';dugme(k,'am-yaris',ikm('devam')+'OYNA',garajaGit);dugme(k,'am-garaj',ikm('garaj')+'GARAJ',garajaGit);dugme(k,'am-garaj',ikm('ayar')+'AYARLAR',()=>{document.body.dataset.menu=1;menuAyar=true;digerAcik=false;menuCiz()});
-   const kose=document.createElement('div');kose.className='kose';m.append(kose);const ks=(ik,ad,is)=>{const b=dugme(kose,'am-kose',ikm(ik)+'<small>'+ad+'</small>',is)};ks('hediye','Hediye',()=>galPencere('hediye'));ks('kupa','Rekorlar',()=>ciz(2));ks('cikis','Çıkış',ayril)}
+   const kose=document.createElement('div');kose.className='kose';m.append(kose);const ks=(ik,ad,is)=>{const b=dugme(kose,'am-kose',ikm(ik)+'<small>'+ad+'</small>',is)};ks('cikis','Çıkış',ayril);const ik=document.createElement('div');ik.className='ikonlar';k.append(ik);const ki=(i,ad,is)=>dugme(ik,'am-kose',ikm(i)+'<small>'+ad+'</small>',is);ki('kupa','Rekorlar',()=>ciz(2));ki('hediye','Hediye',()=>galPencere('hediye'))}
   else if(sayfa===2){k.style.cssText='flex-direction:column;align-items:center';profSayfa(k);dugme(k,'am-geri','‹ Geri',()=>ciz(0))}
   else{k.className='modlar';const r=profOku().rekor,basla=(id,zm)=>mekanEkrani(k,m,id=>ciz(1),()=>basla2(id,zm)),basla2=(id,zm)=>{zamanModu=zm;m.style.display='none';document.body.classList.remove('am');requestAnimationFrame(size);if(mode!=='showroom')setMode('showroom');pist=id;try{localStorage.setItem('teker-pist',id)}catch{}testGit(id)};
    k.className='modlar2';const bas=document.createElement('h2');bas.textContent='OYUN MODU';const sira=document.createElement('div');sira.className='sira';k.append(bas,sira);
