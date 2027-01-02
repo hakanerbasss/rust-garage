@@ -20,3 +20,5 @@ github.com/librecorsa/librecorsa (CREDITS.md, "City sounds").
 
 CC BY 3.0: https://creativecommons.org/licenses/by/3.0/ · CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 Radyo müzikleri bu oyun için üretildi.
+
+Menü müziği: Seth_Makes_Sounds, "Simple Game Music Loop" (freesound 684511), CC0
